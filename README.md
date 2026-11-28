@@ -645,7 +645,7 @@ and prepare the corresponding PR draft.
 
 The `miku-scm draft recommit push` workflow is also part of this skill.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-scm-skills/blob/aa48e983515f49b70c1230037596cd0d53281d82/skills/igapyon-miku-scm/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-scm-skills/blob/60cb77a47015f9be5758f38fe303526a1209e53a/skills/igapyon-miku-scm/SKILL.md).
 
 ### igapyon-miku-score
 
