@@ -628,7 +628,7 @@ handling an approved Issue operation, or auditing a version, tag, or Release.
 
 **What you can achieve**
 
-- Pull shared work or prepare a verified push using fixed runners and recovery records; a successful sync push creates or verifies a Draft PR.
+- Pull shared work or prepare a verified push using fixed runners and recovery records; sync push commits staged changes and preserves unstaged and untracked work, then creates or verifies a Draft PR.
 - Commit ordinary repository changes.
 - Draft PR, Issue, Release, and About text from reviewed evidence.
 - Prepare approved Issue operations and version/tag/Release audits.
@@ -645,7 +645,7 @@ and prepare the corresponding PR draft.
 
 The `miku-scm draft recommit push` workflow is also part of this skill.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-scm-skills/blob/9055840b7098d68ce7027a9d63b650fc0a7144c8/skills/igapyon-miku-scm/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-scm-skills/blob/aa48e983515f49b70c1230037596cd0d53281d82/skills/igapyon-miku-scm/SKILL.md).
 
 ### igapyon-miku-score
 

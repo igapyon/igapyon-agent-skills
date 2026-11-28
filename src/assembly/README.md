@@ -641,7 +641,7 @@ handling an approved Issue operation, or auditing a version, tag, or Release.
 
 **What you can achieve**
 
-- Pull shared work or prepare a verified push using fixed runners and recovery records; a successful sync push creates or verifies a Draft PR.
+- Pull shared work or prepare a verified push using fixed runners and recovery records; sync push commits staged changes and preserves unstaged and untracked work, then creates or verifies a Draft PR.
 - Commit ordinary repository changes.
 - Draft PR, Issue, Release, and About text from reviewed evidence.
 - Prepare approved Issue operations and version/tag/Release audits.
