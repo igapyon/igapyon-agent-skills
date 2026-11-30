@@ -67,7 +67,7 @@ name to jump to its detailed explanation, expected results, and example.
 | Skill | What it helps you achieve |
 | --- | --- |
 | [igapyon-miku-ai-assistant-builder](#igapyon-miku-ai-assistant-builder) | Turn a mixed folder into reviewable knowledge files and instructions for a Copilot agent or Gemini Gem. |
-| [igapyon-miku-bpmn](#igapyon-miku-bpmn) | Discover reusable processes from daybook activities, define them with BPMN, and run or refine them with human handoffs. |
+| [igapyon-miku-bpmn](#igapyon-miku-bpmn) | Discover, define, run, and refine reusable processes, including clear improvement requests for Agent Skills and apps. |
 | [igapyon-miku-daybook](#igapyon-miku-daybook) | Record work in activities, retain deferred actions in todos, manage jobs with tasks, and grow thematic knowledge in topics. |
 | [igapyon-miku-indexgen](#igapyon-miku-indexgen) | Make a directory easier to navigate or consume through a generated file catalog. |
 | [igapyon-miku-json2xlsx](#igapyon-miku-json2xlsx) | Turn JSON records into an inspectable Excel workbook with an explicit account of the data layout. |
@@ -99,6 +99,9 @@ For example, `Use miku-ms-office to extract this DOCX into Markdown` requests
 Office text extraction, while `Use miku-project to prepare an Excel Gantt for
 this release plan` requests a project-planning deliverable. Use the exact
 activation rules documented by the selected skill.
+
+To run miku-bpmn's saved release process, say `miku-bpmn コミットして push して`;
+include any target, version, or scope limits with the request.
 
 ## Before You Use A Skill
 
@@ -409,6 +412,8 @@ process through use.
   and resume at the first incomplete operation.
 - Compare recorded runs with a saved definition and refine the process from
   evidence.
+- Turn an observed problem with an Agent Skill or app into a clear improvement
+  request for its development team, with an optional send-and-confirm flow.
 
 **Scope and prerequisites:** igapyon-miku-daybook is used for discovering
 processes from activities and for recording runs when requested. The skill is a
@@ -416,9 +421,10 @@ workflow layer and does not require a standalone CLI.
 
 **Example:** Use miku-bpmn to discover a reusable process from selected
 activities, show its evidence, then run a parent Process and record its human
-handoffs and result.
+handoffs and result. Or use it to prepare an improvement request from a problem
+you encountered while using an Agent Skill or app.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-bpmn-skills/blob/13fd10411c0cab9b0bdb8de67112f3fdd0c6b25e/skills/igapyon-miku-bpmn/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-bpmn-skills/blob/9389e71b30c2dac58602b02baffb5ee76c9e1f3c/skills/igapyon-miku-bpmn/SKILL.md).
 
 ### igapyon-miku-ai-assistant-builder
 
