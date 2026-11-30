@@ -67,7 +67,7 @@ name to jump to its detailed explanation, expected results, and example.
 | Skill | What it helps you achieve |
 | --- | --- |
 | [igapyon-miku-ai-assistant-builder](#igapyon-miku-ai-assistant-builder) | Turn a mixed folder into reviewable knowledge files and instructions for a Copilot agent or Gemini Gem. |
-| [igapyon-miku-bpmn](#igapyon-miku-bpmn) | Discover reusable processes from daybook activities, define them with BPMN, and run or refine them with recorded human handoffs. |
+| [igapyon-miku-bpmn](#igapyon-miku-bpmn) | Discover reusable processes from daybook activities, define them with BPMN, and run or refine them with human handoffs. |
 | [igapyon-miku-daybook](#igapyon-miku-daybook) | Record work in activities, retain deferred actions in todos, manage jobs with tasks, and grow thematic knowledge in topics. |
 | [igapyon-miku-indexgen](#igapyon-miku-indexgen) | Make a directory easier to navigate or consume through a generated file catalog. |
 | [igapyon-miku-json2xlsx](#igapyon-miku-json2xlsx) | Turn JSON records into an inspectable Excel workbook with an explicit account of the data layout. |
@@ -410,15 +410,15 @@ process through use.
 - Compare recorded runs with a saved definition and refine the process from
   evidence.
 
-**Scope and prerequisites:** igapyon-miku-daybook is required for locating
-activities and related tasks and recording run outcomes. The skill is a
+**Scope and prerequisites:** igapyon-miku-daybook is used for discovering
+processes from activities and for recording runs when requested. The skill is a
 workflow layer and does not require a standalone CLI.
 
 **Example:** Use miku-bpmn to discover a reusable process from selected
 activities, show its evidence, then run a parent Process and record its human
 handoffs and result.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-bpmn-skills/blob/92758a4e4e29d6307af5c5d80a1eb7fc69f1025c/skills/igapyon-miku-bpmn/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-bpmn-skills/blob/13fd10411c0cab9b0bdb8de67112f3fdd0c6b25e/skills/igapyon-miku-bpmn/SKILL.md).
 
 ### igapyon-miku-ai-assistant-builder
 
