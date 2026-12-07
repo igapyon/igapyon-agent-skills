@@ -77,7 +77,7 @@ name to jump to its detailed explanation, expected results, and example.
 | [igapyon-miku-prompt-lint](#igapyon-miku-prompt-lint) | Find instruction and context problems that can make an agent choose the wrong task or execute it inconsistently. |
 | [igapyon-miku-repo-bundle](#igapyon-miku-repo-bundle) | Prepare a portable repository reference package with source, documentation, and provenance. |
 | [igapyon-miku-repo-scale](#igapyon-miku-repo-scale) | **Experimental.** Measure a repository's file, line, role, and language mix with a pinned local CLI. |
-| [igapyon-miku-review](#igapyon-miku-review) | Review artifacts against criteria, connect findings to evidence, and revisit design or requirements when needed. |
+| [igapyon-miku-review](#igapyon-miku-review) | Review writing, code, prompts, and Agent Skills against criteria; connect findings to evidence and revisit design or requirements. |
 | [igapyon-miku-scm](#igapyon-miku-scm) | Run fixed workflows to synchronize and commit repository work, draft GitHub text, handle approved Issue operations, and audit releases. |
 | [igapyon-miku-score](#igapyon-miku-score) | Move a score between supported formats, prepare AI-editable score text, and inspect a rendered result. |
 | [igapyon-miku-text-bundle](#igapyon-miku-text-bundle) | Turn a directory of text files into manageable Markdown parts for AI handoff or knowledge preparation. |
@@ -266,6 +266,7 @@ You can start, continue, and resume work from dated activities alone. Keep actio
 - Keep existing attachment paths stable. For new attachments, prefer a clearly related existing task; otherwise use the activity's identifier without creating a task just for storage. A later task links to those files at their saved paths.
 - Resume from an activity or a named legacy waypoint. Share an activity link and the intended scope for a new handoff.
 - Use a repository or directory as a daybook, and resume related project work from another path while keeping references one-way from daybook to project.
+- Keep temporary work files in an ignored, date-scoped `workplace/YYYYMMDD/` tree, grouping skill-specific files below it; use an external temporary directory when the path is not ignored.
 - Generate day-plan snapshots from task and schedule records; open todos remain separately available in work overviews. Explicitly check whether a supplied URL relates to an existing task.
 - Show a complete provisional period containing the requested date as a clearly labelled work candidate, while keeping other provisional dates in review and Backlog separate.
 - When asked to work on or resume a specific task, keep its observed progress, adopted approach, remaining work, and next actions current; activities retain the dated history.
@@ -642,19 +643,20 @@ show tests and generated files separately, and explain any coverage gaps.
 
 **When it helps**
 
-You need an evidence-based review of code changes and related specifications, tests, prompts, or process definitions. Findings may call a design or requirement premise into question.
+You need an evidence-based review of articles, notices, guides, code changes, specifications, tests, prompts, process definitions, or Agent Skills. Findings may call a design or requirement premise into question.
 
 **What you can achieve**
 
 - Check a target against its stated criteria and connect findings to observed evidence, impact, and unresolved assumptions.
-- Revisit implementation, design, or requirements when the finding cannot be resolved at the current level.
+- Review writing by tracing reader outcomes and the role of the text; review prompts and Agent Skills by checking inputs, outputs, failure handling, activation rules, and operating scope.
+- Revisit implementation, writing, design, or requirements when a finding cannot be resolved at the current level.
 - Compare alternatives against the same goals and quality scenarios, while making user decisions explicit.
 
 **Scope and prerequisites:** The Skill returns review findings and decision material. It edits the reviewed target only when you explicitly request that work.
 
-**Example:** Use miku-review to review this change against its requirements and follow any finding that points to a design or requirement decision.
+**Example:** Use miku-review to review a guide and an Agent Skill against their intended readers and operating rules, then trace important findings to evidence.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-review-skills/blob/bb8016c09a7a0cc0812de4245154350fd11dc7df/skills/igapyon-miku-review/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-review-skills/blob/ae238c403b72b86de9803b5614d74a841facd354/skills/igapyon-miku-review/SKILL.md).
 
 ### igapyon-miku-scm
 
