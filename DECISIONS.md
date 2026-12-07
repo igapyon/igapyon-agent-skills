@@ -15,6 +15,26 @@ update_when:
 This file records important decisions for the AI agent.
 Read this before making or revisiting decisions, especially when the work seems to loop.
 
+## 2026-12-06: Bundle miku-review From Its Upstream Source
+
+Decision:
+Include `igapyon-miku-review` in the release bundle from the canonical
+`miku-review-skills` repository. Pin the source to the full commit SHA
+`bb8016c09a7a0cc0812de4245154350fd11dc7df`, which is both the `devel` HEAD and the `v0.1.0` tag at the time
+of this decision. Keep its source and maintenance in the upstream repository.
+
+Reason:
+The user requested the Skill as an external bundled skill. A full commit pin
+makes the selected source reviewable and reproducible.
+
+Impact:
+Add the repository, SHA, and Skill name to `pom.xml` and
+`config/skill-index-policy.json`. The source Skill has no `index.json`, so the
+bundle omits that optional inventory and keeps its direct reference links.
+Update the release and source catalogs to 29 Skills, including 17 external
+Skills. This change prepares source packaging only; it does not authorize
+a version increment, commit, push, tag, or Release publication.
+
 ## 2026-11-17: Place Daybook Record Types At The Repository Root
 
 決定:

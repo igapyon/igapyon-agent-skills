@@ -5,7 +5,7 @@
 
   <groupId>jp.igapyon</groupId>
   <artifactId>igapyon-agent-skills</artifactId>
-  <version>1.20261201.1</version>
+  <version>1.20261207.1</version>
   <packaging>pom</packaging>
 
   <name>igapyon-agent-skills</name>
@@ -61,6 +61,9 @@
     <external.miku-bpmn-skills.repo>https://github.com/igapyon/miku-bpmn-skills.git</external.miku-bpmn-skills.repo>
     <external.miku-bpmn-skills.ref>9389e71b30c2dac58602b02baffb5ee76c9e1f3c</external.miku-bpmn-skills.ref>
     <external.miku-bpmn-skills.skillName>igapyon-miku-bpmn</external.miku-bpmn-skills.skillName>
+    <external.miku-review-skills.repo>https://github.com/igapyon/miku-review-skills.git</external.miku-review-skills.repo>
+    <external.miku-review-skills.ref>bb8016c09a7a0cc0812de4245154350fd11dc7df</external.miku-review-skills.ref>
+    <external.miku-review-skills.skillName>igapyon-miku-review</external.miku-review-skills.skillName>
   </properties>
 
   <build>
@@ -238,6 +241,9 @@
                 <argument>${external.miku-bpmn-skills.repo}</argument>
                 <argument>${external.miku-bpmn-skills.ref}</argument>
                 <argument>${external.miku-bpmn-skills.skillName}</argument>
+                <argument>${external.miku-review-skills.repo}</argument>
+                <argument>${external.miku-review-skills.ref}</argument>
+                <argument>${external.miku-review-skills.skillName}</argument>
               </arguments>
             </configuration>
           </execution>
