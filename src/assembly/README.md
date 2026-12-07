@@ -12,8 +12,8 @@ executable helpers where needed, so you can produce files and records you can
 inspect and continue using. Workflows for review and skill maintenance also
 help you improve the way you work with an agent.
 
-This archive contains **28 Agent Skills**: **12 maintained in the
-igapyon-agent-skills repository** and **16 bundled from pinned upstream
+This archive contains **29 Agent Skills**: **12 maintained in the
+igapyon-agent-skills repository** and **17 bundled from pinned upstream
 repositories**. Install only the skills you need, including their supporting
 files. Many writing workflows target Japanese content and carry conventions
 from the author's work; the catalog and individual skills explain their scope.
@@ -34,7 +34,7 @@ inputs, results, prerequisites, and an example request; the full catalog follows
 | Keep work history, decisions, and next actions connected | [Daybook](#igapyon-miku-daybook) for work records or [agent state management](#igapyon-agent-state-management) for repository work. |
 | Extract Office text or create documents from Markdown | [miku-ms-office](#igapyon-miku-ms-office) for Office extraction and conversion, or [miku-md2formats](#igapyon-miku-md2formats) for Markdown outputs. |
 | Prepare files for an AI conversation or knowledge source | [miku-text-bundle](#igapyon-miku-text-bundle) for text collections, [miku-repo-bundle](#igapyon-miku-repo-bundle) for repository material, or [AI assistant builder](#igapyon-miku-ai-assistant-builder) for Copilot or Gemini knowledge preparation. |
-| Create software or review a proposed result | [miku-soft developer](#igapyon-miku-soft-developer) for miku-soft projects or [reviewer](#igapyon-reviewer) for findings about code, documents, and other artifacts. |
+| Create software or review a proposed result | [miku-soft developer](#igapyon-miku-soft-developer) for miku-soft projects, [miku-review](#igapyon-miku-review) for evidence-based review across implementation, design, and requirements, or [reviewer](#igapyon-reviewer) for concrete findings before merging or publishing. |
 | Improve prompts or maintain an existing Agent Skill | [miku-prompt-lint](#igapyon-miku-prompt-lint) for instruction problems or [skill compactor](#igapyon-skill-compactor) for reducing and restructuring a skill while checking its behavior. |
 | Turn a project outline into a plan you can share | [miku-project](#igapyon-miku-project) for a WBS, Excel workbooks, Gantt charts, and reports. |
 | Convert score notation or prepare recorded audio | [miku-score](#igapyon-miku-score) for score formats and previews or [FFmpeg helper](#igapyon-ffmpeg-helper) for retained WAV masters and videos for YouTube. |
@@ -62,7 +62,7 @@ name to jump to its detailed explanation, expected results, and example.
 | [igapyon-reviewer](#igapyon-reviewer) | Identify concrete issues before merging or publishing, with evidence and a clear fixing order. |
 | [igapyon-skill-compactor](#igapyon-skill-compactor) | Make an Agent Skill easier to load and maintain while checking what behavior is preserved. |
 
-### Bundled From Upstream Repositories (16)
+### Bundled From Upstream Repositories (17)
 
 | Skill | What it helps you achieve |
 | --- | --- |
@@ -77,6 +77,7 @@ name to jump to its detailed explanation, expected results, and example.
 | [igapyon-miku-prompt-lint](#igapyon-miku-prompt-lint) | Find instruction and context problems that can make an agent choose the wrong task or execute it inconsistently. |
 | [igapyon-miku-repo-bundle](#igapyon-miku-repo-bundle) | Prepare a portable repository reference package with source, documentation, and provenance. |
 | [igapyon-miku-repo-scale](#igapyon-miku-repo-scale) | **Experimental.** Measure a repository's file, line, role, and language mix with a pinned local CLI. |
+| [igapyon-miku-review](#igapyon-miku-review) | Review artifacts against criteria, connect findings to evidence, and revisit design or requirements when needed. |
 | [igapyon-miku-scm](#igapyon-miku-scm) | Run fixed workflows to synchronize and commit repository work, draft GitHub text, handle approved Issue operations, and audit releases. |
 | [igapyon-miku-score](#igapyon-miku-score) | Move a score between supported formats, prepare AI-editable score text, and inspect a rendered result. |
 | [igapyon-miku-text-bundle](#igapyon-miku-text-bundle) | Turn a directory of text files into manageable Markdown parts for AI handoff or knowledge preparation. |
@@ -90,11 +91,11 @@ After extracting `igapyon-agent-skills-<version>.zip`, open the
 
 | Path | Contents |
 | --- | --- |
-| `README.md` | This overview and the complete catalog of 28 skills. |
+| `README.md` | This overview and the complete catalog of 29 skills. |
 | `INSTALL.md` | Instructions for installing, updating, and checking selected skills. |
 | `LICENSE` | Distribution license. Preserve additional license and attribution files within skills. |
-| `EXTERNAL_SKILLS.lock` | Upstream repositories, pinned commit SHAs, and names of the 16 externally maintained skills. |
-| `skills/` | The 28 installable skill directories in the catalog. |
+| `EXTERNAL_SKILLS.lock` | Upstream repositories, pinned commit SHAs, and names of the 17 externally maintained skills. |
+| `skills/` | The 29 installable skill directories in the catalog. |
 
 The release ZIP records every outer archive entry at `00:00:00 UTC` on the UTC
 date when the Maven build started. ZIP timestamps do not store a timezone.
@@ -636,6 +637,24 @@ explicitly by the product or skill name.
 show tests and generated files separately, and explain any coverage gaps.
 
 [Full workflow, setup, and invocation rules](skills/igapyon-miku-repo-scale/SKILL.md).
+
+### igapyon-miku-review
+
+**When it helps**
+
+You need an evidence-based review of code changes and related specifications, tests, prompts, or process definitions. Findings may call a design or requirement premise into question.
+
+**What you can achieve**
+
+- Check a target against its stated criteria and connect findings to observed evidence, impact, and unresolved assumptions.
+- Revisit implementation, design, or requirements when the finding cannot be resolved at the current level.
+- Compare alternatives against the same goals and quality scenarios, while making user decisions explicit.
+
+**Scope and prerequisites:** The Skill returns review findings and decision material. It edits the reviewed target only when you explicitly request that work.
+
+**Example:** Use miku-review to review this change against its requirements and follow any finding that points to a design or requirement decision.
+
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-review-skills/blob/bb8016c09a7a0cc0812de4245154350fd11dc7df/skills/igapyon-miku-review/SKILL.md).
 
 ### igapyon-miku-scm
 
