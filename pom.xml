@@ -5,7 +5,7 @@
 
   <groupId>jp.igapyon</groupId>
   <artifactId>igapyon-agent-skills</artifactId>
-  <version>1.20261207.2</version>
+  <version>1.20261211.1</version>
   <packaging>pom</packaging>
 
   <name>igapyon-agent-skills</name>
@@ -53,13 +53,13 @@
     <external.miku-toolbox-skills.ref>ecc03c3dec6019845535140d3b920ade9909d7c2</external.miku-toolbox-skills.ref>
     <external.miku-toolbox-skills.skillName>igapyon-miku-toolbox</external.miku-toolbox-skills.skillName>
     <external.miku-scm-skills.repo>https://github.com/igapyon/miku-scm-skills.git</external.miku-scm-skills.repo>
-    <external.miku-scm-skills.ref>b94509c58f70936fcc7048eb28f0f3d0051b6213</external.miku-scm-skills.ref>
+    <external.miku-scm-skills.ref>ee07d56f7dba9b8d49fe20ba059b258978c4c093</external.miku-scm-skills.ref>
     <external.miku-scm-skills.skillName>igapyon-miku-scm</external.miku-scm-skills.skillName>
     <external.miku-daybook-skills.repo>https://github.com/igapyon/miku-daybook-skills.git</external.miku-daybook-skills.repo>
     <external.miku-daybook-skills.ref>158811b4e2171fe16082fa90de59e5d2a2338a67</external.miku-daybook-skills.ref>
     <external.miku-daybook-skills.skillName>igapyon-miku-daybook</external.miku-daybook-skills.skillName>
     <external.miku-bpmn-skills.repo>https://github.com/igapyon/miku-bpmn-skills.git</external.miku-bpmn-skills.repo>
-    <external.miku-bpmn-skills.ref>5d5f88c1643b7a4639aec1279d56e001c091ddfa</external.miku-bpmn-skills.ref>
+    <external.miku-bpmn-skills.ref>62915af4a85e4826afd8a5df85c91ad79ed8bc3a</external.miku-bpmn-skills.ref>
     <external.miku-bpmn-skills.skillName>igapyon-miku-bpmn</external.miku-bpmn-skills.skillName>
     <external.miku-review-skills.repo>https://github.com/igapyon/miku-review-skills.git</external.miku-review-skills.repo>
     <external.miku-review-skills.ref>ae238c403b72b86de9803b5614d74a841facd354</external.miku-review-skills.ref>
