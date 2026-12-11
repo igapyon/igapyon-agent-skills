@@ -429,6 +429,7 @@ process through use.
   evidence.
 - Turn an observed problem with an Agent Skill or app into a clear improvement
   request for its development team, with an optional send-and-confirm flow.
+- Follow the target project's temporary-file rules when process runs need scratch files.
 
 **Scope and prerequisites:** igapyon-miku-daybook is used for discovering
 processes from activities and for recording runs when requested. The skill is a
@@ -673,6 +674,7 @@ handling an approved Issue operation, or auditing a version, tag, or Release.
 - Draft PR, Issue, Release, and About text from reviewed evidence.
 - Prepare approved Issue operations and version/tag/Release audits.
 - Recover work from frozen `*-done` and `rescue/done/*` branches using the documented recovery flow.
+- Include the canonical worktree root and active daybook root (or mark it unresolved) in local-repository workflow results; keep local paths out of public GitHub text.
 
 **Scope and prerequisites:** Node.js 22+ and Git are required. Sync pull requires
 Git 2.45+. GitHub CLI is used only by workflows that require it. After a
