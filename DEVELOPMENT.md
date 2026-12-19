@@ -440,7 +440,7 @@ release archive には、この repo の `skills/` に加えて、外部管理�
 - `miku-bpmn-skills` `v0.6.1`: `skills/igapyon-miku-bpmn/`
 - `miku-scm-skills` `v1.0.0`: `skills/igapyon-miku-scm/`
 - `miku-review-skills` `v0.1.1`: `skills/igapyon-miku-review/`
-- `miku-rdb-select-skills` `v0.2.4`: `skills/igapyon-miku-rdb-select/`
+- `miku-rdb-select-skills` `v0.4.2`: `skills/igapyon-miku-rdb-select/`
 
 GitHub では `v*` tag が push されたときに GitHub Actions で `mvn clean package` を実行し、
 生成されたzipの内容を検査してからGitHub Release assetとして添付します。archiveのindex要件は採用状態に従い、未採用indexをpackage処理で生成しません。配布zipからMaven packageを再実行する構成ではありません。

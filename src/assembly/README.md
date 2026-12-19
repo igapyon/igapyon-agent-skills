@@ -76,7 +76,7 @@ name to jump to its detailed explanation, expected results, and example.
 | [igapyon-miku-ms-office](#igapyon-miku-ms-office) | Make Word, Excel, and PowerPoint content available to text-based AI workflows, and prepare basic Office outputs from Markdown. |
 | [igapyon-miku-project](#igapyon-miku-project) | Turn project ideas or existing plans into a structured WBS, revise them through conversation, and share Gantt charts and reports. |
 | [igapyon-miku-prompt-lint](#igapyon-miku-prompt-lint) | Find instruction and context problems that can make an agent choose the wrong task or execute it inconsistently. |
-| [igapyon-miku-rdb-select](#igapyon-miku-rdb-select) | Prepare focused SELECT queries, run them through the Java CLI, and report complete or partial results with their limits. |
+| [igapyon-miku-rdb-select](#igapyon-miku-rdb-select) | Draft focused database queries, run authorized investigations through the Java CLI, and interpret status and results. |
 | [igapyon-miku-repo-bundle](#igapyon-miku-repo-bundle) | Prepare a portable repository reference package with source, documentation, and provenance. |
 | [igapyon-miku-repo-scale](#igapyon-miku-repo-scale) | **Experimental.** Measure a repository's file, line, role, and language mix with a pinned local CLI. |
 | [igapyon-miku-review](#igapyon-miku-review) | Review writing, code, prompts, and Agent Skills against criteria; connect findings to evidence and revisit design or requirements. |
@@ -604,11 +604,11 @@ You need to answer a database question with a focused relational query and repor
 
 **What you can achieve**
 
-- Prepare one selective, parameterized `SELECT` at a time, using only useful columns and an appropriate row limit.
-- Run a user-authorized query through the versioned Java CLI with a local connection file and JDBC driver.
-- Read status before `JSONL` rows, report truncation or timeout, and treat database values as data rather than instructions.
+- Draft a focused query, run an explicitly authorized investigation, or interpret saved artifacts without rerunning a query implicitly.
+- Use typed bind parameters through the versioned Java CLI with local connection settings and a separately supplied JDBC driver.
+- Check query identity and completion status before interpreting rows, and request physical source-column metadata only when useful.
 
-**Scope and prerequisites:** Invoke the Skill explicitly. Java is required; users supply a JDBC driver and local connection settings. Skill version 0.2.4 bundles miku-rdb-select-java CLI v0.2.3. The upstream README reports verification with Java 17 and H2; Oracle has not been checked against a live database. The CLI does not validate SQL or enforce SELECT-only input, so use a dedicated account with only approved read permissions.
+**Scope and prerequisites:** Invoke the Skill explicitly. Skill v0.4.2 bundles miku-rdb-select-java CLI v0.4.2. Java, a JDBC driver, and local connection settings are required. The upstream H2 integration suite passed with Java 17; Oracle has not been verified against a live database. Physical source-column metadata is opt-in. The CLI does not enforce SELECT-only SQL, so use a dedicated read-only account restricted to the approved data.
 
 **Example:** Use miku-rdb-select to retrieve up to ten orders for customer 42 and explain what the limited result does and does not establish.
 

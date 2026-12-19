@@ -37,6 +37,29 @@ Update the source and release catalogs to 30 Skills: 12 internal and 18
 external. This prepares source packaging only; it does not authorize a version
 increment, commit, push, tag, or Release publication.
 
+## 2026-12-19: Update miku-rdb-select to v0.4.2
+
+Decision:
+Advance the pin for igapyon-miku-rdb-select to the devel HEAD
+9ec857b6ad8272c293c2f7f7169a3fdaca33af25. The latest upstream Release is
+v0.4.2, and this revision bundles miku-rdb-select-java CLI v0.4.2.
+
+Reason:
+The complete external update check found one changed pin among 18 Skills:
+the RDB Select repository was four commits ahead. Its Skill definition,
+supporting references, examples, and versioned runtime changed; the upstream
+README reports H2 integration verification with Java 17. The checker found no
+invalid distributed materials. Oracle remains unverified against a live
+database.
+
+Impact:
+The pom.xml, index policy, and both user-facing catalogs now pin this
+revision and describe Skill/CLI v0.4.2. mvn -f pom.xml package generated
+target/igapyon-agent-skills-1.20261211.1.zip; the release archive checker
+accepted 12 internal and 18 external Skills. The pinned source, staging, and
+ZIP Skill trees matched. No version bump, commit, push, tag, or Release was
+performed.
+
 ## 2026-12-06: Bundle miku-review From Its Upstream Source
 
 Decision:

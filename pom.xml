@@ -65,7 +65,7 @@
     <external.miku-review-skills.ref>ae238c403b72b86de9803b5614d74a841facd354</external.miku-review-skills.ref>
     <external.miku-review-skills.skillName>igapyon-miku-review</external.miku-review-skills.skillName>
     <external.miku-rdb-select-skills.repo>https://github.com/igapyon/miku-rdb-select-skills.git</external.miku-rdb-select-skills.repo>
-    <external.miku-rdb-select-skills.ref>1a01b4239a3537e4da1bd65c4bb9db17bfeb67cb</external.miku-rdb-select-skills.ref>
+    <external.miku-rdb-select-skills.ref>9ec857b6ad8272c293c2f7f7169a3fdaca33af25</external.miku-rdb-select-skills.ref>
     <external.miku-rdb-select-skills.skillName>igapyon-miku-rdb-select</external.miku-rdb-select-skills.skillName>
   </properties>
 
