@@ -15,6 +15,28 @@ update_when:
 This file records important decisions for the AI agent.
 Read this before making or revisiting decisions, especially when the work seems to loop.
 
+## 2026-12-19: Bundle miku-rdb-select From Its Upstream Source
+
+Decision:
+Include `igapyon-miku-rdb-select` in the release bundle from the canonical
+`miku-rdb-select-skills` repository. Pin the source to full commit SHA
+`1a01b4239a3537e4da1bd65c4bb9db17bfeb67cb`, which is both the `devel` HEAD and the
+`v0.2.4` tag at the time of this decision. Keep its source and maintenance
+in the upstream repository.
+
+Reason:
+The user requested the separately maintained Skill as an external bundled
+skill. A full commit pin makes the selected source reviewable and reproducible.
+
+Impact:
+Add the repository, SHA, and Skill name to `pom.xml` and
+`config/skill-index-policy.json`. The source Skill has no `index.json`, so the bundle
+omits that optional inventory and keeps its direct references. The pinned
+Skill also supplies its versioned Java CLI runtime and examples.
+Update the source and release catalogs to 30 Skills: 12 internal and 18
+external. This prepares source packaging only; it does not authorize a version
+increment, commit, push, tag, or Release publication.
+
 ## 2026-12-06: Bundle miku-review From Its Upstream Source
 
 Decision:
