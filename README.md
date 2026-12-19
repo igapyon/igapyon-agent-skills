@@ -12,14 +12,14 @@ executable helpers where needed, so you can produce files and records you can
 inspect and continue using. Workflows for review and skill maintenance also
 help you improve the way you work with an agent.
 
-The release bundle contains **29 skills**: **12 maintained in this repository**
-and **17 bundled from pinned upstream repositories**. Install only the skills
+The release bundle contains **30 skills**: **12 maintained in this repository**
+and **18 bundled from pinned upstream repositories**. Install only the skills
 you need, including their supporting files. Many writing workflows target
 Japanese content and carry conventions from the author's work; the catalog and
 individual skills explain their scope.
 
 Download the bundle from [GitHub Releases](https://github.com/igapyon/igapyon-agent-skills/releases)
-to choose from all 29 skills. A source checkout contains the 12 internal skill
+to choose from all 30 skills. A source checkout contains the 12 internal skill
 directories; external skills are incorporated when the release bundle is built.
 
 ## Choose By Task
@@ -35,6 +35,7 @@ inputs, results, prerequisites, and an example request; the full catalog follows
 | Extract Office text or create documents from Markdown | [miku-ms-office](#igapyon-miku-ms-office) for Office extraction and conversion, or [miku-md2formats](#igapyon-miku-md2formats) for Markdown outputs. |
 | Prepare files for an AI conversation or knowledge source | [miku-text-bundle](#igapyon-miku-text-bundle) for text collections, [miku-repo-bundle](#igapyon-miku-repo-bundle) for repository material, or [AI assistant builder](#igapyon-miku-ai-assistant-builder) for Copilot or Gemini knowledge preparation. |
 | Create software or review a proposed result | [miku-soft developer](#igapyon-miku-soft-developer) for miku-soft projects, [miku-review](#igapyon-miku-review) for evidence-based review across implementation, design, and requirements, or [reviewer](#igapyon-reviewer) for concrete findings before merging or publishing. |
+| Query a relational database | [miku-rdb-select](#igapyon-miku-rdb-select) to run a focused SELECT through the Java CLI and explain what complete or partial results establish. |
 | Handle Git/GitHub work or draft GitHub text | [miku-scm](#igapyon-miku-scm) for synchronization, commits, PR/Release/About drafts, approved Issue operations, and release audits. |
 | Improve prompts or maintain an existing Agent Skill | [miku-prompt-lint](#igapyon-miku-prompt-lint) for instruction problems or [skill compactor](#igapyon-skill-compactor) for reducing and restructuring a skill while checking its behavior. |
 | Turn a project outline into a plan you can share | [miku-project](#igapyon-miku-project) for a WBS, Excel workbooks, Gantt charts, and reports. |
@@ -62,7 +63,7 @@ name to jump to its detailed explanation, expected results, and example.
 | [igapyon-reviewer](#igapyon-reviewer) | Identify concrete issues before merging or publishing, with evidence and a clear fixing order. |
 | [igapyon-skill-compactor](#igapyon-skill-compactor) | Make an Agent Skill easier to load and maintain while checking what behavior is preserved. |
 
-### Bundled From Upstream Repositories (17)
+### Bundled From Upstream Repositories (18)
 
 | Skill | What it helps you achieve |
 | --- | --- |
@@ -75,6 +76,7 @@ name to jump to its detailed explanation, expected results, and example.
 | [igapyon-miku-ms-office](#igapyon-miku-ms-office) | Make Word, Excel, and PowerPoint content available to text-based AI workflows, and prepare basic Office outputs from Markdown. |
 | [igapyon-miku-project](#igapyon-miku-project) | Turn project ideas or existing plans into a structured WBS, revise them through conversation, and share Gantt charts and reports. |
 | [igapyon-miku-prompt-lint](#igapyon-miku-prompt-lint) | Find instruction and context problems that can make an agent choose the wrong task or execute it inconsistently. |
+| [igapyon-miku-rdb-select](#igapyon-miku-rdb-select) | Prepare focused SELECT queries, run them through the Java CLI, and report complete or partial results with their limits. |
 | [igapyon-miku-repo-bundle](#igapyon-miku-repo-bundle) | Prepare a portable repository reference package with source, documentation, and provenance. |
 | [igapyon-miku-repo-scale](#igapyon-miku-repo-scale) | **Experimental.** Measure a repository's file, line, role, and language mix with a pinned local CLI. |
 | [igapyon-miku-review](#igapyon-miku-review) | Review writing, code, prompts, and Agent Skills against criteria; connect findings to evidence and revisit design or requirements. |
@@ -129,7 +131,7 @@ which steps to request and which results to inspect.
 
 | Path | Contents |
 | --- | --- |
-| `README.md` | A guide to the 29 skills and how to choose one. |
+| `README.md` | A guide to the 30 skills and how to choose one. |
 | `INSTALL.md` | Installation, update, and drift-check instructions. |
 | `skills/` | Complete installable skill directories, each with a `SKILL.md` entry point. |
 | `EXTERNAL_SKILLS.lock` | The upstream repositories, pinned commit SHAs, and names included in that release bundle. |
@@ -242,7 +244,7 @@ You can start, continue, and resume work from dated activities alone. Keep actio
 
 - Record work episodes in activity files with daily letter suffixes starting at `aaa` and continuing past `zzz` to `aaaa`. Create and update tasks and schedules when needed, with priorities, planned periods, current conclusions, next actions, and links to supporting material.
 - Capture separately deferred actions as todos without required priority or planned dates. List open items across months, complete them through activity-based work, or transfer them to a saved task while keeping the origin and handoff links.
-- During active use, the default **Checkpoint Mode** saves unsaved progress at meaningful work boundaries. Say “activity記録して”, “コマンドを記録して”, or “再現できるようにして” as an activity instruction to save pending material and switch to **Detailed Activity Mode**. Say “activityあまり記録しないで” to return to Checkpoint Mode. Say “ここまでだけ記録して” to save once and keep the current mode.
+- Use the project-root README's `activity_record_clock_times` and `detailed_activity_mode` settings to control activity clock times and the default recording mode. If these settings are absent, omit clock times and use Checkpoint Mode. The user can change mode with “activity記録して”, “コマンドを記録して”, or “再現できるようにして”, and return to Checkpoint Mode with “activityあまり記録しないで”.
 - Activities capture conversation progress, todo/task/topic changes, and URL results, including access failures. Use past URL references as context while leaving uncertain relationships open.
 - Refine same-day activities while preserving the sequence of work and decisions; preserve older accounts with dated supplements and corrections.
 - At the start of a substantive topic during active use, consider existing daybook records as context and consult them as needed, keeping speculative connections unconfirmed.
@@ -259,11 +261,11 @@ You can start, continue, and resume work from dated activities alone. Keep actio
 - Keep date-planned work separate from a dedicated Backlog section; Backlog tasks can remain undated until they are scheduled.
 - Bring named GitHub Issues into the documented intake workflow and prepare the bundled GitHub Actions notification workflow when requested.
 
-**Scope and prerequisites:** Markdown records are the source of truth. The bundled `.mjs` tools need Node.js and the included skill files; they do not require `npm install` or `npm ci`. A clear daybook request or current repository handoff can direct use; a name mention or skill review alone does not initially start record operations. On activation without an operation, the skill waits for input; subsequent substantive discussion or a user-provided URL starts activity capture. Explicit no-recording and file restrictions take precedence. GitHub Issue intake requires the bundled miku-scm skill to be installed. Notification delivery requires setup in the target repository.
+**Scope and prerequisites:** Markdown records are the source of truth. The bundled `.mjs` tools need Node.js and the included skill files; they do not require `npm install` or `npm ci`. A clear daybook request or current repository handoff can direct use; a name mention or skill review alone does not initially start record operations. On activation, the skill resolves the roots and reads available README settings first. Without an operation it then waits for input; subsequent substantive discussion or a user-provided URL starts activity capture. Explicit no-recording and file restrictions take precedence. GitHub Issue intake requires the bundled miku-scm skill to be installed. Notification delivery requires setup in the target repository.
 
 **Example:** Use igapyon-miku-daybook to record today's investigation in an activity and keep the separately needed configuration fix as a todo, linking to that activity.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-daybook-skills/blob/158811b4e2171fe16082fa90de59e5d2a2338a67/skills/igapyon-miku-daybook/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-daybook-skills/blob/cf705aade4a1314e5f0c2bc19afe9e350b2790ba/skills/igapyon-miku-daybook/SKILL.md).
 
 ### igapyon-miku-soft-developer
 
@@ -580,6 +582,24 @@ A prompt, Agent Skill, or repository instruction set seems ambiguous, overbroad,
 
 [Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-prompt-lint-skills/blob/de4dd1747c567b5705dcfa8ea7fb75fe7c0800c3/skills/igapyon-miku-prompt-lint/SKILL.md).
 
+### igapyon-miku-rdb-select
+
+**When it helps**
+
+You need to answer a database question with a focused relational query and report whether the result is complete, partial, or unknown.
+
+**What you can achieve**
+
+- Prepare one selective, parameterized `SELECT` at a time, using only useful columns and an appropriate row limit.
+- Run a user-authorized query through the versioned Java CLI with a local connection file and JDBC driver.
+- Read status before `JSONL` rows, report truncation or timeout, and treat database values as data rather than instructions.
+
+**Scope and prerequisites:** Invoke the Skill explicitly. Java is required; users supply a JDBC driver and local connection settings. Skill version 0.2.4 bundles miku-rdb-select-java CLI v0.2.3. The upstream README reports verification with Java 17 and H2; Oracle has not been checked against a live database. The CLI does not validate SQL or enforce SELECT-only input, so use a dedicated account with only approved read permissions.
+
+**Example:** Use miku-rdb-select to retrieve up to ten orders for customer 42 and explain what the limited result does and does not establish.
+
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-rdb-select-skills/blob/1a01b4239a3537e4da1bd65c4bb9db17bfeb67cb/skills/igapyon-miku-rdb-select/SKILL.md).
+
 ### igapyon-miku-repo-bundle
 
 **When it helps**
@@ -674,7 +694,7 @@ and prepare the corresponding PR draft.
 
 The `miku-scm draft recommit push` workflow is also part of this skill.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-scm-skills/blob/ee07d56f7dba9b8d49fe20ba059b258978c4c093/skills/igapyon-miku-scm/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-scm-skills/blob/70c283d983559157caf4ddb3d9109fd0a52260c7/skills/igapyon-miku-scm/SKILL.md).
 
 ### igapyon-miku-score
 
