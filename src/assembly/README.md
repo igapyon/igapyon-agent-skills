@@ -608,7 +608,7 @@ You need to answer a database question with a focused relational query and repor
 - Use typed bind parameters through the versioned Java CLI with local connection settings and a separately supplied JDBC driver.
 - Check query identity and completion status before interpreting rows, and request physical source-column metadata only when useful.
 
-**Scope and prerequisites:** Invoke the Skill explicitly. Skill v0.4.2 bundles miku-rdb-select-java CLI v0.4.2. Java, a JDBC driver, and local connection settings are required. The upstream H2 integration suite passed with Java 17; Oracle has not been verified against a live database. Physical source-column metadata is opt-in. The CLI does not enforce SELECT-only SQL, so use a dedicated read-only account restricted to the approved data.
+**Scope and prerequisites:** Invoke the Skill explicitly. Skill v0.4.6 bundles miku-rdb-select-java CLI v0.4.6. Java, a JDBC driver, and local connection settings are required. The upstream H2 integration suite passed with Java 17; Oracle has not been verified against a live database. Physical source-column metadata is opt-in. The CLI does not enforce SELECT-only SQL, so use a dedicated read-only account restricted to the approved data.
 
 **Example:** Use miku-rdb-select to retrieve up to ten orders for customer 42 and explain what the limited result does and does not establish.
 
