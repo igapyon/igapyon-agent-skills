@@ -265,7 +265,7 @@ You can start, continue, and resume work from dated activities alone. Keep actio
 
 **Example:** Use igapyon-miku-daybook to record today's investigation in an activity and keep the separately needed configuration fix as a todo, linking to that activity.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-daybook-skills/blob/cf705aade4a1314e5f0c2bc19afe9e350b2790ba/skills/igapyon-miku-daybook/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-daybook-skills/blob/91e4d3fe518b5280aabe4b4c25604b29458b262d/skills/igapyon-miku-daybook/SKILL.md).
 
 ### igapyon-miku-soft-developer
 
@@ -594,11 +594,11 @@ You need to answer a database question with a focused relational query and repor
 - Use typed bind parameters through the versioned Java CLI with local connection settings and a separately supplied JDBC driver.
 - Check query identity and completion status before interpreting rows, and request physical source-column metadata only when useful.
 
-**Scope and prerequisites:** Invoke the Skill explicitly. Skill v0.4.2 bundles miku-rdb-select-java CLI v0.4.2. Java, a JDBC driver, and local connection settings are required. The upstream H2 integration suite passed with Java 17; Oracle has not been verified against a live database. Physical source-column metadata is opt-in. The CLI does not enforce SELECT-only SQL, so use a dedicated read-only account restricted to the approved data.
+**Scope and prerequisites:** Invoke the Skill explicitly. Skill v0.4.6 bundles miku-rdb-select-java CLI v0.4.6. Java, a JDBC driver, and local connection settings are required. The upstream H2 integration suite passed with Java 17; Oracle has not been verified against a live database. Physical source-column metadata is opt-in. The CLI does not enforce SELECT-only SQL, so use a dedicated read-only account restricted to the approved data.
 
 **Example:** Use miku-rdb-select to retrieve up to ten orders for customer 42 and explain what the limited result does and does not establish.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-rdb-select-skills/blob/9ec857b6ad8272c293c2f7f7169a3fdaca33af25/skills/igapyon-miku-rdb-select/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-rdb-select-skills/blob/beeac61309826695b9bfa894c22122a62db4c12f/skills/igapyon-miku-rdb-select/SKILL.md).
 
 ### igapyon-miku-repo-bundle
 
@@ -694,7 +694,7 @@ and prepare the corresponding PR draft.
 
 The `miku-scm draft recommit push` workflow is also part of this skill.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-scm-skills/blob/70c283d983559157caf4ddb3d9109fd0a52260c7/skills/igapyon-miku-scm/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-scm-skills/blob/0d0ef6455daac8f1c007f0e3944bef0633bcbeff/skills/igapyon-miku-scm/SKILL.md).
 
 ### igapyon-miku-score
 

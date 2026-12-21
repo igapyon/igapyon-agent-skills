@@ -5,7 +5,7 @@
 
   <groupId>jp.igapyon</groupId>
   <artifactId>igapyon-agent-skills</artifactId>
-  <version>1.20261211.1</version>
+  <version>1.20261221.1</version>
   <packaging>pom</packaging>
 
   <name>igapyon-agent-skills</name>
@@ -53,10 +53,10 @@
     <external.miku-toolbox-skills.ref>ecc03c3dec6019845535140d3b920ade9909d7c2</external.miku-toolbox-skills.ref>
     <external.miku-toolbox-skills.skillName>igapyon-miku-toolbox</external.miku-toolbox-skills.skillName>
     <external.miku-scm-skills.repo>https://github.com/igapyon/miku-scm-skills.git</external.miku-scm-skills.repo>
-    <external.miku-scm-skills.ref>70c283d983559157caf4ddb3d9109fd0a52260c7</external.miku-scm-skills.ref>
+    <external.miku-scm-skills.ref>0d0ef6455daac8f1c007f0e3944bef0633bcbeff</external.miku-scm-skills.ref>
     <external.miku-scm-skills.skillName>igapyon-miku-scm</external.miku-scm-skills.skillName>
     <external.miku-daybook-skills.repo>https://github.com/igapyon/miku-daybook-skills.git</external.miku-daybook-skills.repo>
-    <external.miku-daybook-skills.ref>cf705aade4a1314e5f0c2bc19afe9e350b2790ba</external.miku-daybook-skills.ref>
+    <external.miku-daybook-skills.ref>91e4d3fe518b5280aabe4b4c25604b29458b262d</external.miku-daybook-skills.ref>
     <external.miku-daybook-skills.skillName>igapyon-miku-daybook</external.miku-daybook-skills.skillName>
     <external.miku-bpmn-skills.repo>https://github.com/igapyon/miku-bpmn-skills.git</external.miku-bpmn-skills.repo>
     <external.miku-bpmn-skills.ref>62915af4a85e4826afd8a5df85c91ad79ed8bc3a</external.miku-bpmn-skills.ref>
@@ -65,7 +65,7 @@
     <external.miku-review-skills.ref>ae238c403b72b86de9803b5614d74a841facd354</external.miku-review-skills.ref>
     <external.miku-review-skills.skillName>igapyon-miku-review</external.miku-review-skills.skillName>
     <external.miku-rdb-select-skills.repo>https://github.com/igapyon/miku-rdb-select-skills.git</external.miku-rdb-select-skills.repo>
-    <external.miku-rdb-select-skills.ref>9ec857b6ad8272c293c2f7f7169a3fdaca33af25</external.miku-rdb-select-skills.ref>
+    <external.miku-rdb-select-skills.ref>beeac61309826695b9bfa894c22122a62db4c12f</external.miku-rdb-select-skills.ref>
     <external.miku-rdb-select-skills.skillName>igapyon-miku-rdb-select</external.miku-rdb-select-skills.skillName>
   </properties>
 
