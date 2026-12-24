@@ -431,13 +431,13 @@ release archive には、この repo の `skills/` に加えて、外部管理�
 - `miku-prompt-lint-skills` `v0.9.0`: `skills/igapyon-miku-prompt-lint/`
 - `miku-ai-assistant-builder-skills` `v0.14.0`: `skills/igapyon-miku-ai-assistant-builder/`
 - `miku-ms-office-skills` `v0.7.3`: `skills/igapyon-miku-ms-office/`
-- `miku-md2formats-skills` `v0.6.0`: `skills/igapyon-miku-md2formats/`
+- `miku-md2formats-skills` `v0.7.3`: `skills/igapyon-miku-md2formats/`
 - `miku-json2xlsx-skills` `v0.5.0`: `skills/igapyon-miku-json2xlsx/`
 - `miku-project-skills` `v1.1.2`: `skills/igapyon-miku-project/`
 - `miku-score-skills` `v0.6.1`: `skills/igapyon-miku-score/`
 - `miku-toolbox-skills` `v0.4.0`: `skills/igapyon-miku-toolbox/`
 - `miku-daybook-skills` `v0.8.1`: `skills/igapyon-miku-daybook/`
-- `miku-bpmn-skills` `v0.6.1`: `skills/igapyon-miku-bpmn/`
+- `miku-bpmn-skills` `v0.6.6`: `skills/igapyon-miku-bpmn/`
 - `miku-scm-skills` `v1.0.1`: `skills/igapyon-miku-scm/`
 - `miku-review-skills` `v0.1.1`: `skills/igapyon-miku-review/`
 - `miku-rdb-select-skills` `v0.4.6`: `skills/igapyon-miku-rdb-select/`

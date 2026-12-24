@@ -72,7 +72,7 @@ name to jump to its detailed explanation, expected results, and example.
 | [igapyon-miku-daybook](#igapyon-miku-daybook) | Record work in activities, retain deferred actions in todos, manage jobs with tasks, and grow thematic knowledge in topics. |
 | [igapyon-miku-indexgen](#igapyon-miku-indexgen) | Make a directory easier to navigate or consume through a generated file catalog. |
 | [igapyon-miku-json2xlsx](#igapyon-miku-json2xlsx) | Turn JSON records into an inspectable Excel workbook with an explicit account of the data layout. |
-| [igapyon-miku-md2formats](#igapyon-miku-md2formats) | Convert Markdown into self-contained HTML, editable DOCX, XLSX, or PPTX with local miku-soft tools. |
+| [igapyon-miku-md2formats](#igapyon-miku-md2formats) | Convert Markdown into HTML, editable DOCX, XLSX, or PPTX with local miku-soft tools. |
 | [igapyon-miku-ms-office](#igapyon-miku-ms-office) | Make Word, Excel, and PowerPoint content available to text-based AI workflows, and prepare basic Office outputs from Markdown. |
 | [igapyon-miku-project](#igapyon-miku-project) | Turn project ideas or existing plans into a structured WBS, revise them through conversation, and share Gantt charts and reports. |
 | [igapyon-miku-prompt-lint](#igapyon-miku-prompt-lint) | Find instruction and context problems that can make an agent choose the wrong task or execute it inconsistently. |
@@ -410,6 +410,7 @@ process through use.
   recorded actions from plans and mark inferences.
 - Define processes with task instructions and BPMN structure; run saved
   processes or compose a parent Process that calls selected processes in order.
+- Drive supported sequential markdown-v2 process steps using the bundled CLI.
 - Prepare work for later process discovery by recording meaningful action
   groups in Detailed Activity Mode.
 - Guide human User Tasks one operation at a time or as a group, check reports,
@@ -429,7 +430,7 @@ activities, show its evidence, then run a parent Process and record its human
 handoffs and result. Or use it to prepare an improvement request from a problem
 you encountered while using an Agent Skill or app.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-bpmn-skills/blob/62915af4a85e4826afd8a5df85c91ad79ed8bc3a/skills/igapyon-miku-bpmn/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-bpmn-skills/blob/5c23ebdbf205cba354d45f0478e04214a1621aaf/skills/igapyon-miku-bpmn/SKILL.md).
 
 ### igapyon-miku-ai-assistant-builder
 
@@ -494,12 +495,12 @@ an editable Word document, an Excel workbook, or a PowerPoint presentation.
 
 **What you can achieve**
 
-- Convert Markdown to self-contained HTML, DOCX, XLSX, or PPTX with the
+- Convert Markdown to HTML, DOCX, XLSX, or PPTX with the
   corresponding miku-soft CLI.
 - Create HTML through the bundled Node.js `miku-md2html` or Java
   `miku-md2html-java` CLI; choose either backend for DOCX, XLSX, and PPTX.
-- Use a local Node.js or Java runtime where supported, and receive the
-  converter's diagnostics and output path.
+- Select the initial HTML theme and embed supported local raster images when
+  needed, and receive the converter's diagnostics and output path.
 - Keep conversion local and produce only the requested output format.
 
 **Scope and prerequisites:** Node.js 22+ is required for Node.js CLIs; Java 8+
@@ -509,7 +510,7 @@ may differ. The skill asks for a target format when it is unclear.
 **Example:** Use miku-md2formats to convert this Markdown guide to DOCX, keeping
 the source file and using a requested output path.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-md2formats-skills/blob/ddfd99f8c53411e536ca07c90f13084c2ad1c2e1/skills/igapyon-miku-md2formats/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-md2formats-skills/blob/40767d1b70552f702e762fa08551fd33d2e6e8a3/skills/igapyon-miku-md2formats/SKILL.md).
 
 ### igapyon-miku-ms-office
 
