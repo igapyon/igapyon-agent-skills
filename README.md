@@ -510,7 +510,7 @@ may differ. The skill asks for a target format when it is unclear.
 **Example:** Use miku-md2formats to convert this Markdown guide to DOCX, keeping
 the source file and using a requested output path.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-md2formats-skills/blob/40767d1b70552f702e762fa08551fd33d2e6e8a3/skills/igapyon-miku-md2formats/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-md2formats-skills/blob/ebab6f5a6c9fdd351e05e82d66df041b608b3b41/skills/igapyon-miku-md2formats/SKILL.md).
 
 ### igapyon-miku-ms-office
 
