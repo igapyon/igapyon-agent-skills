@@ -12,7 +12,7 @@ executable helpers where needed, so you can produce files and records you can
 inspect and continue using. Workflows for review and skill maintenance also
 help you improve the way you work with an agent.
 
-This archive contains **30 Agent Skills**: **12 maintained in the
+This archive contains **31 Agent Skills**: **13 maintained in the
 igapyon-agent-skills repository** and **18 bundled from pinned upstream
 repositories**. Install only the skills you need, including their supporting
 files. Many writing workflows target Japanese content and carry conventions
@@ -46,7 +46,7 @@ inputs, results, prerequisites, and an example request; the full catalog follows
 Both tables describe the complete set shipped in this archive. Use a skill
 name to jump to its detailed explanation, expected results, and example.
 
-### Maintained In This Repository (12)
+### Maintained In This Repository (13)
 
 | Skill | What it helps you achieve |
 | --- | --- |
@@ -61,6 +61,7 @@ name to jump to its detailed explanation, expected results, and example.
 | [igapyon-qiita-writer](#igapyon-qiita-writer) | **Experimental.** Turn development knowledge into a technical article that readers can understand and try. |
 | [igapyon-repo-conventions](#igapyon-repo-conventions) | Give a repository predictable local-work, configuration, and contribution conventions. |
 | [igapyon-reviewer](#igapyon-reviewer) | Identify concrete issues before merging or publishing, with evidence and a clear fixing order. |
+| [igapyon-agent-skills-installer](#igapyon-agent-skills-installer) | Install or update skills from a release ZIP for Codex, Claude Code, Copilot, Gemini CLI, OpenCode, Cursor, or a shared or custom directory. |
 | [igapyon-skill-compactor](#igapyon-skill-compactor) | Make an Agent Skill easier to load and maintain while checking what behavior is preserved. |
 
 ### Bundled From Upstream Repositories (18)
@@ -93,11 +94,11 @@ After extracting `igapyon-agent-skills-<version>.zip`, open the
 
 | Path | Contents |
 | --- | --- |
-| `README.md` | This overview and the complete catalog of 30 skills. |
+| `README.md` | This overview and the complete catalog of 31 skills. |
 | `INSTALL.md` | Instructions for installing, updating, and checking selected skills. |
 | `LICENSE` | Distribution license. Preserve additional license and attribution files within skills. |
 | `EXTERNAL_SKILLS.lock` | Upstream repositories, pinned commit SHAs, and names of the 18 externally maintained skills. |
-| `skills/` | The 30 installable skill directories in the catalog. |
+| `skills/` | The 31 installable skill directories in the catalog. |
 
 The release ZIP records every outer archive entry at `00:00:00 UTC` on the UTC
 date when the Maven build started. ZIP timestamps do not store a timezone.
@@ -391,6 +392,12 @@ You want to know what could prevent a software or writing artifact from working 
 **Example:** Use igapyon-reviewer to identify what would confuse a first-time reader of this README and show the most important fixes first.
 
 [Full workflow, setup, and invocation rules](skills/igapyon-reviewer/SKILL.md).
+
+### igapyon-agent-skills-installer
+
+Install or update all bundled skills, update installed skills only, or select skills by name. Use a GitHub Release or a local distribution ZIP. The destination must already contain at least one skill with a `SKILL.md` file in every mode.
+
+[Installer instructions](skills/igapyon-agent-skills-installer/SKILL.md).
 
 ### igapyon-skill-compactor
 

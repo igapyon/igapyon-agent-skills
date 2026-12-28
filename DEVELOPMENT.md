@@ -244,6 +244,7 @@ Note / Qiita 記事 Markdown は、媒体ごとの正本置き場で管理しま
 │  ├─ igapyon-qiita-writer/
 │  ├─ igapyon-repo-conventions/
 │  ├─ igapyon-reviewer/
+│  ├─ igapyon-agent-skills-installer/
 │  └─ igapyon-skill-compactor/
 ├─ config/                 索引の採用方針
 ├─ docs/                   方針・計画・保守記録
@@ -444,7 +445,7 @@ release archive には、この repo の `skills/` に加えて、外部管理�
 
 GitHub では `v*` tag が push されたときに GitHub Actions で `mvn clean package` を実行し、
 生成されたzipの内容を検査してからGitHub Release assetとして添付します。archiveのindex要件は採用状態に従い、未採用indexをpackage処理で生成しません。配布zipからMaven packageを再実行する構成ではありません。
-archive検査では、内部12 skillの配布ファイル集合と内容をsourceと照合し、展開したZIP内では daybook を含む12 skillの代表参照経路と、同梱CLIでサンプルの day-plan が生成できることを確認します。外部 Skill 18件は現行pinのlock・index検査を行いますが、外部sourceとの全ファイル照合は新ref統合時の別工程です。
+archive検査では、内部13 skillの配布ファイル集合と内容をsourceと照合し、展開したZIP内では daybook を含む12 skillの代表参照経路と、同梱CLIでサンプルの day-plan が生成できることを確認します。外部 Skill 18件は現行pinのlock・index検査を行いますが、外部sourceとの全ファイル照合は新ref統合時の別工程です。
 
 ## 同梱スキル・ライブラリの更新確認と取り込み
 
