@@ -161,7 +161,7 @@ def install(args):
             if target.is_symlink():
                 raise ValueError(f"Invalid skill destination: {target}")
             mirror(source, target, False)
-            if mirror(source, target, True).strip():
+            if any(not line.startswith(".f..T.... ") for line in mirror(source, target, True).splitlines()):
                 raise ValueError(f"Verification failed: {name}")
             installed[name] = {"tag": tag, "zip": archive.name}
             with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=state, delete=False) as output:
@@ -171,23 +171,52 @@ def install(args):
             print(f"Applied and verified: {name}", flush=True)
 
 
+def discover_destinations():
+    found = []
+    for host, folder in HOSTS.items():
+        path = Path.home() / folder / "skills"
+        if path.is_dir() and not path.is_symlink():
+            found.append({"host": host, "path": str(path), "eligible": any(
+                is_installed(entry) for entry in path.iterdir())})
+    return found
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--list-destinations", action="store_true")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--zip", type=Path)
     source.add_argument("--tag")
-    destination = parser.add_mutually_exclusive_group(required=True)
-    destination.add_argument("--host", choices=HOSTS)
+    destination = parser.add_mutually_exclusive_group()
+    destination.add_argument("--host", choices=[*HOSTS, "all"])
     destination.add_argument("--dest", type=Path)
-    parser.add_argument("--mode", choices=("all", "installed-only", "selected"), required=True)
+    parser.add_argument("--mode", choices=("all", "installed-only", "selected"))
     parser.add_argument("--skill", action="append", default=[])
     parser.add_argument("--workplace", type=Path, default=Path("workplace"))
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
+    if args.list_destinations:
+        if args.host or args.dest or args.mode or args.skill or args.zip or args.tag or args.apply:
+            parser.error("--list-destinations cannot be combined with installation options")
+        print(json.dumps(discover_destinations(), ensure_ascii=False, indent=2))
+        return
+    if not (args.host or args.dest) or not args.mode:
+        parser.error("a destination and --mode are required")
     if bool(args.skill) != (args.mode == "selected"):
         parser.error("--skill is required for selected mode and only allowed in that mode")
     try:
-        install(args)
+        if args.host == "all":
+            destinations = discover_destinations()
+            if not destinations:
+                raise ValueError("No existing skills directories found")
+            ineligible = [item["path"] for item in destinations if not item["eligible"]]
+            if ineligible:
+                raise ValueError("Destinations without an installed skill: " + ", ".join(ineligible))
+            for item in destinations:
+                args.host = item["host"]
+                install(args)
+        else:
+            install(args)
     except (ValueError, OSError, BadZipFile) as error:
         parser.exit(1, f"Install failed: {error}\n")
 

@@ -7,7 +7,9 @@ description: Install or update skills from the igapyon-agent-skills release ZIP 
 
 Use `python3 lib/install.py --help` from this skill's directory or invoke the helper by its absolute path. Python 3 and rsync are required. GitHub CLI is required only for Release lookup and download.
 
-Select the destination independently of the mode:
+Before presenting destination choices, run `python3 lib/install.py --list-destinations`. Show only the existing directories it returns, with their eligibility. When exactly one exists, confirm that destination instead of presenting a choice. When multiple exist, offer each destination and all of them. A custom skills directory may also be explicitly specified by the user. When none exist, explain that an existing destination with at least one installed skill is required.
+
+Use `--host all` to process all discovered destinations with the selected mode. This requires every discovered destination to contain an installed skill. For other selections, use the corresponding host below. Select the destination independently of the mode:
 
 | Option | User skills directory |
 | --- | --- |
