@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:skill-index-policy": "node --test scripts/skill-index-policy.test.mjs scripts/release-archive-files.test.mjs scripts/skill-index-policy.integration.test.mjs scripts/skill-reference-routing.test.mjs scripts/sync-codex-skill.test.mjs",
+    "test:skill-index-policy": "node --test scripts/agent-skills-installer.test.mjs scripts/skill-index-policy.test.mjs scripts/release-archive-files.test.mjs scripts/skill-index-policy.integration.test.mjs scripts/skill-reference-routing.test.mjs scripts/sync-codex-skill.test.mjs",
     "test:release-archive-timestamp": "node --test scripts/release-archive-timestamp.test.mjs",
     "test:version-alignment": "node --test scripts/validate-version-alignment.test.mjs",
     "check:bundled-updates": "node scripts/check-bundled-updates.mjs",
