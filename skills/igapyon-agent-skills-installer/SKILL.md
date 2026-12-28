@@ -1,0 +1,29 @@
+---
+name: igapyon-agent-skills-installer
+description: Install or update skills from the igapyon-agent-skills release ZIP for supported coding agents, a shared skills directory, or an explicitly specified skills directory.
+---
+
+# Agent Skills Installer
+
+Use `python3 lib/install.py --help` from this skill's directory or invoke the helper by its absolute path. Python 3 and rsync are required. GitHub CLI is required only for Release lookup and download.
+
+Select the destination independently of the mode:
+
+| Option | User skills directory |
+| --- | --- |
+| `--host codex` | `~/.codex/skills/` |
+| `--host claude` | `~/.claude/skills/` |
+| `--host copilot` | `~/.copilot/skills/` |
+| `--host gemini` | `~/.gemini/skills/` |
+| `--host opencode` | `~/.config/opencode/skills/` |
+| `--host cursor` | `~/.cursor/skills/` |
+| `--host agents` | `~/.agents/skills/` |
+
+- `--dest PATH` selects an explicit skills directory.
+- `--mode all` (Install or Update All), `--mode installed-only` (Update Installed Only), or `--mode selected --skill NAME` (Install or Update Selected). Repeat `--skill` to select several skills.
+
+Every mode requires at least one installed skill in the destination. An installed skill is a real directory containing a regular `SKILL.md` file. In installed-only mode, update only installed skills that are also in the ZIP.
+
+By default, search published stable Releases in GitHub order until a distribution ZIP is found. Use `--tag TAG` to pin a Release, or `--zip PATH` for a manually downloaded distribution ZIP.
+
+Run without `--apply` to show the archive, previous Release tags, and file changes. Use `--apply` when the user has authorized those changes. The helper mirrors each selected directory, deleting destination-only files in it, and verifies the result before recording it. Keep the same `--workplace PATH` across runs to retain history; it defaults to `workplace/` under the current directory. Report the applied skills and any failure from the helper output.

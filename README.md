@@ -12,14 +12,14 @@ executable helpers where needed, so you can produce files and records you can
 inspect and continue using. Workflows for review and skill maintenance also
 help you improve the way you work with an agent.
 
-The release bundle contains **30 skills**: **12 maintained in this repository**
+The release bundle contains **31 skills**: **13 maintained in this repository**
 and **18 bundled from pinned upstream repositories**. Install only the skills
 you need, including their supporting files. Many writing workflows target
 Japanese content and carry conventions from the author's work; the catalog and
 individual skills explain their scope.
 
 Download the bundle from [GitHub Releases](https://github.com/igapyon/igapyon-agent-skills/releases)
-to choose from all 30 skills. A source checkout contains the 12 internal skill
+to choose from all 31 skills. A source checkout contains the 13 internal skill
 directories; external skills are incorporated when the release bundle is built.
 
 ## Choose By Task
@@ -46,7 +46,7 @@ inputs, results, prerequisites, and an example request; the full catalog follows
 Both tables describe the complete set shipped in the release bundle. Use a skill
 name to jump to its detailed explanation, expected results, and example.
 
-### Maintained In This Repository (12)
+### Maintained In This Repository (13)
 
 | Skill | What it helps you achieve |
 | --- | --- |
@@ -61,6 +61,7 @@ name to jump to its detailed explanation, expected results, and example.
 | [igapyon-qiita-writer](#igapyon-qiita-writer) | **Experimental.** Turn development knowledge into a technical article that readers can understand and try. |
 | [igapyon-repo-conventions](#igapyon-repo-conventions) | Give a repository predictable local-work, configuration, and contribution conventions. |
 | [igapyon-reviewer](#igapyon-reviewer) | Identify concrete issues before merging or publishing, with evidence and a clear fixing order. |
+| [igapyon-agent-skills-installer](#igapyon-agent-skills-installer) | Install or update skills from a release ZIP for Codex, Claude Code, Copilot, Gemini CLI, OpenCode, Cursor, or a shared or custom directory. |
 | [igapyon-skill-compactor](#igapyon-skill-compactor) | Make an Agent Skill easier to load and maintain while checking what behavior is preserved. |
 
 ### Bundled From Upstream Repositories (18)
@@ -131,7 +132,7 @@ which steps to request and which results to inspect.
 
 | Path | Contents |
 | --- | --- |
-| `README.md` | A guide to the 30 skills and how to choose one. |
+| `README.md` | A guide to the 31 skills and how to choose one. |
 | `INSTALL.md` | Installation, update, and drift-check instructions. |
 | `skills/` | Complete installable skill directories, each with a `SKILL.md` entry point. |
 | `EXTERNAL_SKILLS.lock` | The upstream repositories, pinned commit SHAs, and names included in that release bundle. |
@@ -377,6 +378,12 @@ You want to know what could prevent a software or writing artifact from working 
 **Example:** Use igapyon-reviewer to identify what would confuse a first-time reader of this README and show the most important fixes first.
 
 [Full workflow, setup, and invocation rules](skills/igapyon-reviewer/SKILL.md).
+
+### igapyon-agent-skills-installer
+
+Install or update all bundled skills, update installed skills only, or select skills by name. Use a GitHub Release or a local distribution ZIP. The destination must already contain at least one skill with a `SKILL.md` file in every mode.
+
+[Installer instructions](skills/igapyon-agent-skills-installer/SKILL.md).
 
 ### igapyon-skill-compactor
 
