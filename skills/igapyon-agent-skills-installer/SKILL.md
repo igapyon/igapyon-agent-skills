@@ -22,7 +22,13 @@ Use `--host all` to process all discovered destinations with the selected mode. 
 | `--host agents` | `~/.agents/skills/` |
 
 - `--dest PATH` selects an explicit skills directory.
-- `--mode all` (Install or Update All), `--mode installed-only` (Update Installed Only), or `--mode selected --skill NAME` (Install or Update Selected). Repeat `--skill` to select several skills.
+When presenting mode choices, use the short mode names followed by their descriptions, in the user's language:
+
+- `all`: Install or update every skill in the ZIP.
+- `installed-only`: Update only installed skills that are also in the ZIP.
+- `selected`: Install or update specified skills.
+
+Pass the chosen name as `--mode all`, `--mode installed-only`, or `--mode selected`. For `selected`, pass `--skill NAME` and repeat `--skill` to select several skills.
 
 Every mode requires at least one installed skill in the destination. An installed skill is a real directory containing a regular `SKILL.md` file. In installed-only mode, update only installed skills that are also in the ZIP.
 
