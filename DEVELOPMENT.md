@@ -244,8 +244,7 @@ Note / Qiita 記事 Markdown は、媒体ごとの正本置き場で管理しま
 │  ├─ igapyon-qiita-writer/
 │  ├─ igapyon-repo-conventions/
 │  ├─ igapyon-reviewer/
-│  ├─ igapyon-agent-skills-installer/
-│  └─ igapyon-skill-compactor/
+│  └─ igapyon-agent-skills-installer/
 ├─ config/                 索引の採用方針
 ├─ docs/                   方針・計画・保守記録
 ├─ scripts/                同期・索引生成・配布検査
@@ -417,7 +416,7 @@ ZIP内の `README.md` は [src/assembly/README.md](src/assembly/README.md) を�
 
 release archive には、この repo の `skills/` に加えて、外部管理の miku-soft 系 skill も同梱します。
 外部 skill は `mvn package` の `prepare-package` フェーズで `target/release-staging/skills/` に取得し、archive 化します。
-生成した `EXTERNAL_SKILLS.lock` にrepository、ref、skill名を記録します。各skillの採用状態に沿ってsourceから配布し、外部skillのskill root indexも `config/skill-index-policy.json` に従って検査します。現在同梱する外部 Skill は18件です。補助的なファイル一覧indexは配布対象に含めず、製品が出力するindexは各製品の仕様に従って扱います。stagingでは全skillのindexを再生成しません。
+生成した `EXTERNAL_SKILLS.lock` にrepository、ref、skill名を記録します。各skillの採用状態に沿ってsourceから配布し、外部skillのskill root indexも `config/skill-index-policy.json` に従って検査します。現在同梱する外部 Skill は19件です。補助的なファイル一覧indexは配布対象に含めず、製品が出力するindexは各製品の仕様に従って扱います。stagingでは全skillのindexを再生成しません。
 取得元は `pom.xml` の `external.*` properties で固定します。
 
 同梱する外部 skill は次の通りです。
@@ -441,11 +440,12 @@ release archive には、この repo の `skills/` に加えて、外部管理�
 - `miku-bpmn-skills` `v0.6.6`: `skills/igapyon-miku-bpmn/`
 - `miku-scm-skills` `v1.0.1`: `skills/igapyon-miku-scm/`
 - `miku-review-skills` `v0.1.1`: `skills/igapyon-miku-review/`
+- `miku-skill-optimizer-skills` `v0.3.0`: `skills/igapyon-miku-skill-optimizer/`
 - `miku-rdb-select-skills` `v0.4.6`: `skills/igapyon-miku-rdb-select/`
 
 GitHub では `v*` tag が push されたときに GitHub Actions で `mvn clean package` を実行し、
 生成されたzipの内容を検査してからGitHub Release assetとして添付します。archiveのindex要件は採用状態に従い、未採用indexをpackage処理で生成しません。配布zipからMaven packageを再実行する構成ではありません。
-archive検査では、内部13 skillの配布ファイル集合と内容をsourceと照合し、展開したZIP内では daybook を含む12 skillの代表参照経路と、同梱CLIでサンプルの day-plan が生成できることを確認します。外部 Skill 18件は現行pinのlock・index検査を行いますが、外部sourceとの全ファイル照合は新ref統合時の別工程です。
+archive検査では、内部12 skillの配布ファイル集合と内容をsourceと照合し、展開したZIP内では daybook を含む11 skillの代表参照経路と、同梱CLIでサンプルの day-plan が生成できることを確認します。外部 Skill 19件は現行pinのlock・index検査を行いますが、外部sourceとの全ファイル照合は新ref統合時の別工程です。
 
 ## 同梱スキル・ライブラリの更新確認と取り込み
 
@@ -489,7 +489,6 @@ scripts/build-text-bundle-selection.sh
 現在の厳選対象は次の通りです。
 
 - `skills/igapyon-mikuku-agent/`
-- `skills/igapyon-skill-compactor/`
 - `skills/igapyon-agent-state-management/`
 
 `igapyon-miku-text-bundle` runtime がまだ release staging にない場合は、スクリプト内で `mvn package` を実行して staging を準備します。通常の release archive は利用者向けの skill 配布物であり、この厳選 text bundle はブラウザ上のチャットや Web UI へ貼り付けて使いやすくするための、AI 参照・確認・持ち運び用の小さな補助成果物です。
