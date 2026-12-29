@@ -14,7 +14,6 @@ export const representativeRoutes = [
   ["igapyon-note-writer", "convert a Note table to an image", ["references/note-markdown-table-images.md"]],
   ["igapyon-repo-conventions", "apply repository rules", ["references/repository-rules.md"]],
   ["igapyon-reviewer", "review an Agent Skill", ["references/20-targets/agent-skill/agent-skill-review.md"]],
-  ["igapyon-skill-compactor", "compact a skill", ["references/agent-skill/compaction-workflow.md"]],
 ];
 
 export function reachableFiles(skillRoot) {

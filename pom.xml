@@ -5,7 +5,7 @@
 
   <groupId>jp.igapyon</groupId>
   <artifactId>igapyon-agent-skills</artifactId>
-  <version>1.20261229.1</version>
+  <version>1.20261229.2</version>
   <packaging>pom</packaging>
 
   <name>igapyon-agent-skills</name>
@@ -64,6 +64,9 @@
     <external.miku-review-skills.repo>https://github.com/igapyon/miku-review-skills.git</external.miku-review-skills.repo>
     <external.miku-review-skills.ref>ae238c403b72b86de9803b5614d74a841facd354</external.miku-review-skills.ref>
     <external.miku-review-skills.skillName>igapyon-miku-review</external.miku-review-skills.skillName>
+    <external.miku-skill-optimizer-skills.repo>https://github.com/igapyon/miku-skill-optimizer-skills.git</external.miku-skill-optimizer-skills.repo>
+    <external.miku-skill-optimizer-skills.ref>67efcf25eac3b387a0335293622b2a91d0ecf7d2</external.miku-skill-optimizer-skills.ref>
+    <external.miku-skill-optimizer-skills.skillName>igapyon-miku-skill-optimizer</external.miku-skill-optimizer-skills.skillName>
     <external.miku-rdb-select-skills.repo>https://github.com/igapyon/miku-rdb-select-skills.git</external.miku-rdb-select-skills.repo>
     <external.miku-rdb-select-skills.ref>beeac61309826695b9bfa894c22122a62db4c12f</external.miku-rdb-select-skills.ref>
     <external.miku-rdb-select-skills.skillName>igapyon-miku-rdb-select</external.miku-rdb-select-skills.skillName>
@@ -247,6 +250,9 @@
                 <argument>${external.miku-review-skills.repo}</argument>
                 <argument>${external.miku-review-skills.ref}</argument>
                 <argument>${external.miku-review-skills.skillName}</argument>
+                <argument>${external.miku-skill-optimizer-skills.repo}</argument>
+                <argument>${external.miku-skill-optimizer-skills.ref}</argument>
+                <argument>${external.miku-skill-optimizer-skills.skillName}</argument>
                 <argument>${external.miku-rdb-select-skills.repo}</argument>
                 <argument>${external.miku-rdb-select-skills.ref}</argument>
                 <argument>${external.miku-rdb-select-skills.skillName}</argument>

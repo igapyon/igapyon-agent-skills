@@ -12,14 +12,14 @@ executable helpers where needed, so you can produce files and records you can
 inspect and continue using. Workflows for review and skill maintenance also
 help you improve the way you work with an agent.
 
-The release bundle contains **31 skills**: **13 maintained in this repository**
-and **18 bundled from pinned upstream repositories**. Install only the skills
+The release bundle contains **31 skills**: **12 maintained in this repository**
+and **19 bundled from pinned upstream repositories**. Install only the skills
 you need, including their supporting files. Many writing workflows target
 Japanese content and carry conventions from the author's work; the catalog and
 individual skills explain their scope.
 
 Download the bundle from [GitHub Releases](https://github.com/igapyon/igapyon-agent-skills/releases)
-to choose from all 31 skills. A source checkout contains the 13 internal skill
+to choose from all 31 skills. A source checkout contains the 12 internal skill
 directories; external skills are incorporated when the release bundle is built.
 
 ## Choose By Task
@@ -37,7 +37,7 @@ inputs, results, prerequisites, and an example request; the full catalog follows
 | Create software or review a proposed result | [miku-soft developer](#igapyon-miku-soft-developer) for miku-soft projects, [miku-review](#igapyon-miku-review) for evidence-based review across implementation, design, and requirements, or [reviewer](#igapyon-reviewer) for concrete findings before merging or publishing. |
 | Query a relational database | [miku-rdb-select](#igapyon-miku-rdb-select) to run a focused SELECT through the Java CLI and explain what complete or partial results establish. |
 | Handle Git/GitHub work or draft GitHub text | [miku-scm](#igapyon-miku-scm) for synchronization, commits, PR/Release/About drafts, approved Issue operations, and release audits. |
-| Improve prompts or maintain an existing Agent Skill | [miku-prompt-lint](#igapyon-miku-prompt-lint) for instruction problems or [skill compactor](#igapyon-skill-compactor) for reducing and restructuring a skill while checking its behavior. |
+| Improve prompts or maintain an existing Agent Skill | [miku-prompt-lint](#igapyon-miku-prompt-lint) for instruction problems or [miku-skill-optimizer](#igapyon-miku-skill-optimizer) for reducing and restructuring a skill while checking its behavior. |
 | Turn a project outline into a plan you can share | [miku-project](#igapyon-miku-project) for a WBS, Excel workbooks, Gantt charts, and reports. |
 | Convert score notation or prepare recorded audio | [miku-score](#igapyon-miku-score) for score formats and previews or [FFmpeg helper](#igapyon-ffmpeg-helper) for retained WAV masters and videos for YouTube. |
 
@@ -62,7 +62,6 @@ name to jump to its detailed explanation, expected results, and example.
 | [igapyon-repo-conventions](#igapyon-repo-conventions) | Give a repository predictable local-work, configuration, and contribution conventions. |
 | [igapyon-reviewer](#igapyon-reviewer) | Identify concrete issues before merging or publishing, with evidence and a clear fixing order. |
 | [igapyon-agent-skills-installer](#igapyon-agent-skills-installer) | Install or update skills from a release ZIP for Codex, Claude Code, Copilot, Gemini CLI, OpenCode, Cursor, or a shared or custom directory. |
-| [igapyon-skill-compactor](#igapyon-skill-compactor) | Make an Agent Skill easier to load and maintain while checking what behavior is preserved. |
 
 ### Bundled From Upstream Repositories (18)
 
@@ -77,6 +76,7 @@ name to jump to its detailed explanation, expected results, and example.
 | [igapyon-miku-ms-office](#igapyon-miku-ms-office) | Make Word, Excel, and PowerPoint content available to text-based AI workflows, and prepare basic Office outputs from Markdown. |
 | [igapyon-miku-project](#igapyon-miku-project) | Turn project ideas or existing plans into a structured WBS, revise them through conversation, and share Gantt charts and reports. |
 | [igapyon-miku-prompt-lint](#igapyon-miku-prompt-lint) | Find instruction and context problems that can make an agent choose the wrong task or execute it inconsistently. |
+| [igapyon-miku-skill-optimizer](#igapyon-miku-skill-optimizer) | Inspect and improve a specific Agent Skill for usability, reliability, security and cost while preserving required behavior. |
 | [igapyon-miku-rdb-select](#igapyon-miku-rdb-select) | Draft focused database queries, run authorized investigations through the Java CLI, and interpret status and results. |
 | [igapyon-miku-repo-bundle](#igapyon-miku-repo-bundle) | Prepare a portable repository reference package with source, documentation, and provenance. |
 | [igapyon-miku-repo-scale](#igapyon-miku-repo-scale) | **Experimental.** Measure a repository's file, line, role, and language mix with a pinned local CLI. |
@@ -385,24 +385,6 @@ Install or update all bundled skills, update installed skills only, or select sk
 
 [Installer instructions](skills/igapyon-agent-skills-installer/SKILL.md).
 
-### igapyon-skill-compactor
-
-**When it helps**
-
-A skill has become large or repetitive and is read often enough that its organization matters. You want a smaller or better-routed instruction set, together with evidence of what changed and which operational requirements remain intact.
-
-**What you can achieve**
-
-- Inventory activation, inputs, outputs, examples, paths, safeguards, and validation requirements before editing.
-- Deduplicate or rewrite instructions, move conditional material into references, and compare the resulting contract with the original.
-- Select conservative, structural, or explicitly agreed summary treatment, then report size/structure changes, critical behavior preserved, accepted loss, and added lookup cost.
-
-**Scope and prerequisites:** The workflow can conclude that no change is justified. General token or time savings require appropriate measurement.
-
-**Example:** Use igapyon-skill-compactor to reduce this frequently read SKILL.md, preserve its workflow boundaries, and report the tradeoffs.
-
-[Full workflow, setup, and invocation rules](skills/igapyon-skill-compactor/SKILL.md).
-
 ### igapyon-miku-bpmn
 
 **When it helps**
@@ -589,6 +571,23 @@ A prompt, Agent Skill, or repository instruction set seems ambiguous, overbroad,
 **Example:** Use miku-prompt-lint to check why this skill activates for unrelated requests and identify the instructions that need tightening.
 
 [Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-prompt-lint-skills/blob/de4dd1747c567b5705dcfa8ea7fb75fe7c0800c3/skills/igapyon-miku-prompt-lint/SKILL.md).
+
+### igapyon-miku-skill-optimizer
+
+**When it helps**
+
+You explicitly request an inspection, optimization, restructuring or compaction of a specific Agent Skill.
+
+**What you can achieve**
+
+- Inspect a Skill's structure, retrieval, execution, security and cost, then report evidence and improvement opportunities.
+- When edits are requested, preserve required behavior and authority boundaries and verify changes against an appropriate baseline.
+
+**Scope and prerequisites:** Inspection is read-only; changes require an edit request. Runtime comparisons use the models specified by the Skill when available.
+
+**Example:** Inspect this Agent Skill for retrieval and execution problems, then propose a focused improvement.
+
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-skill-optimizer-skills/blob/67efcf25eac3b387a0335293622b2a91d0ecf7d2/skills/igapyon-miku-skill-optimizer/SKILL.md).
 
 ### igapyon-miku-rdb-select
 

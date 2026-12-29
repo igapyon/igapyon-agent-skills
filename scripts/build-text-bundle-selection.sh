@@ -46,11 +46,6 @@ generate_bundle \
   "mikuku-agent-text-bundle"
 
 generate_bundle \
-  "$BASE_DIR/skills/igapyon-skill-compactor" \
-  "miku-skill-compactor-text-bundle" \
-  "miku-skill-compactor-text-bundle"
-
-generate_bundle \
   "$BASE_DIR/skills/igapyon-agent-state-management" \
   "igapyon-agent-state-management-text-bundle" \
   "igapyon-agent-state-management-text-bundle"
