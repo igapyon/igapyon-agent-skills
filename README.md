@@ -238,9 +238,9 @@ You have a copied ZOOM H4essential rehearsal recording and want to preserve a us
 
 ### igapyon-miku-jtd2md
 
-Convert a local Ichitaro `.jtd` document to Markdown, with optional image extraction and a conversion report. The bundled CLI requires Node.js 22 or later.
+Convert a local Ichitaro `.jtd` document to Markdown, with optional image extraction and a conversion report. The bundled CLI supports Node.js 22 or later or Java 8 or later.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-jtd2md-skills/blob/6412b8589458531007e677082ef846a18c69b5f7/skills/igapyon-miku-jtd2md/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-jtd2md-skills/blob/cc2fc287763f516f3b12fd3f09540bf8b97ed261/skills/igapyon-miku-jtd2md/SKILL.md).
 
 ### igapyon-miku-daybook
 
@@ -273,7 +273,7 @@ You can start, continue, and resume work from dated activities alone. Keep actio
 
 **Example:** Use igapyon-miku-daybook to record today's investigation in an activity and keep the separately needed configuration fix as a todo, linking to that activity.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-daybook-skills/blob/91e4d3fe518b5280aabe4b4c25604b29458b262d/skills/igapyon-miku-daybook/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-daybook-skills/blob/72a9724a3b401276607743b31eab1d9b0c41df28/skills/igapyon-miku-daybook/SKILL.md).
 
 ### igapyon-miku-soft-developer
 
