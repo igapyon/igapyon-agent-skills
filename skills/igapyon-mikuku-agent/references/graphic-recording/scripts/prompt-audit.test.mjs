@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { auditPrompt } from "./audit-graphic-recording-prompt.mjs";
+import { verifyPromptAudit } from "./article-provenance.mjs";
 
 const graphicText = `# プロンプトと runner の境界設計
 
@@ -87,6 +88,22 @@ ${hiddenHandsDirective}
 
 Mikuku / みくく, same character, preserve character identity.
 `;
+
+test("saved audit must match both current inputs", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "mikuku-audit-"));
+  const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "audit-graphic-recording-prompt.mjs");
+  const source = path.join(dir, "graphic-recording-text.md");
+  const prompt = path.join(dir, "image-prompt.md");
+  await writeFile(source, graphicText);
+  await writeFile(prompt, validPrompt);
+  execFileSync(process.execPath, [script, "--run-dir", dir], { stdio: "pipe" });
+  await verifyPromptAudit(dir);
+  await writeFile(source, graphicText + " changed");
+  await assert.rejects(verifyPromptAudit(dir), /matching pass/u);
+  await writeFile(source, graphicText);
+  await writeFile(prompt, validPrompt + " changed");
+  await assert.rejects(verifyPromptAudit(dir), /matching pass/u);
+});
 
 test("prompt audit accepts a contract-preserving prompt", () => {
   const result = auditPrompt({ graphicText, imagePrompt: validPrompt });

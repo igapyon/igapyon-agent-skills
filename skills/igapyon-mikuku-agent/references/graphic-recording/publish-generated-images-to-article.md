@@ -1,6 +1,6 @@
-# みくく記事グラレコ画像の公開記事反映手順
+# みくく記事グラレコ画像の草稿・公開記事への反映手順
 
-この文書は、`igapyon-mikuku-agent` のグラレコ生成結果を、`mikuku-articles` の公開記事ディレクトリへ反映するときの手順です。
+対象は `mikuku-articles` の草稿または公開記事です。以下の公開記事用の配置例は草稿でも記事のディレクトリを基準に読み替えます。
 
 対象は、生成済みの `workplace/<YYYYMMDDHHmmss>-graphic-recording/` 配下にある画像と生成元テキストを、記事側の次の構造へ整理する作業です。生成結果の実行ディレクトリから記事へ画像を反映する場合は、同梱の `apply-generated-images-to-article.mjs` を使い、まず配置計画を dry-run で確認してください。
 
@@ -23,9 +23,9 @@ YYYY/MM/YYYYMMDD/
 
 ## 前提
 
-- 元記事はすでに公開日ディレクトリへ移動済みである
-- 記事ファイル名は `YYYYMMDD-...md` 形式である
-- front matter に `release_date: YYYY-MM-DD` がある
+- 草稿は正本の現在位置で扱います。公開日が未確定なら日付と公開日ディレクトリの作成を保留します。複数の草稿が同じ画像パスを使う場合は既存画像への上書きを避けます。
+- 公開済み記事は公開日ディレクトリ、`YYYYMMDD-...md`、`release_date: YYYY-MM-DD` を確認します。
+- 新しい H2 制作では [検品手順](60-inspect-section-graphic-recording-images-prompt.md) の `review.sha256` が必要です。旧形式で検品対象が不明な場合も再検品します。
 - グラレコ生成結果は `workplace/<RUN_ID>-graphic-recording/` 配下にある
 - 記事全体画像は実行ディレクトリ直下の `graphic-recording.png`、セクション画像は `sections/<NNN>/graphic-recording.png` にある（存在する種類だけを反映する）
 - セクション画像を記事へ反映する場合、対応する `TODO.md` の状態が `image-checked` である

@@ -1,5 +1,7 @@
 # Graphic Recording Run State
 
+- whole-prompt-audit-required: yes
+
 - workflow-read: yes | no
 - article-read: yes | no
 - requested-output: text | prompt | image
@@ -10,6 +12,8 @@
 - prompts-read:
 - style-profile: mikuku-graphic-recording-v1
 - style-reference:
+- h2-character-reference:
+- h2-outfit:
 - article-path:
 - mikuku-prompt:
 - mikuku-prompt-exists: yes | no | not-needed

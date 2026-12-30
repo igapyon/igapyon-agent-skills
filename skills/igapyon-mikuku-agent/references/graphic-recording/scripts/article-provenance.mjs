@@ -4,6 +4,43 @@ import path from "node:path";
 
 export const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 
+export async function readRunState(runDir) {
+  return readFile(path.join(runDir, "run-state.md"), "utf8").catch(error => {
+    if (error.code === "ENOENT") return "";
+    throw error;
+  });
+}
+
+export async function verifyPromptAudit(runDir) {
+  const [report, text, prompt] = await Promise.all([
+    readFile(path.join(runDir, "prompt-audit.md"), "utf8"),
+    readFile(path.join(runDir, "graphic-recording-text.md")),
+    readFile(path.join(runDir, "image-prompt.md")),
+  ]);
+  const header = report.split(/^## /mu)[0].split(/\r?\n/u);
+  if (!(header.includes("- status: pass") || header.includes("- status: pass-with-warnings"))
+      || !header.includes(`- source-sha256: ${sha256(text)}`)
+      || !header.includes(`- prompt-sha256: ${sha256(prompt)}`)) {
+    throw new Error("Missing matching pass for current whole-article prompt audit.");
+  }
+  return sha256(prompt);
+}
+
+// Older runs predate the shared H2 design fields.
+export async function readH2Design(runDir) {
+  const state = await readRunState(runDir);
+  if (!/^- h2-(character-reference|outfit):/mu.test(state)) return null;
+  const fields = ["h2-character-reference", "h2-outfit"].map(name => {
+    const entries = state.split(/\r?\n/u).filter(line => line.startsWith(`- ${name}:`));
+    const value = entries[0]?.slice(name.length + 3).trim();
+    if (entries.length !== 1 || !value || /^(?:TBD|\{\{.*\}\})$/iu.test(value)) {
+      throw new Error(`Set ${name} once in run-state.md before composing section prompts.`);
+    }
+    return value;
+  });
+  return `Use the same character reference: ${fields[0]}\nKeep this outfit in every section: ${fields[1]}`;
+}
+
 export function safeImagePath(value) {
   return typeof value === "string" && /^images\/[^\s?#<>\\]+\.png$/u.test(value)
     && path.posix.normalize(value) === value;

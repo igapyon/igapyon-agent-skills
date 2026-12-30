@@ -3,6 +3,7 @@
 import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readH2Design } from "./article-provenance.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const defaultMikukuPrompt = path.resolve(
@@ -119,7 +120,7 @@ function deviationRecordFromSectionText(sectionText) {
   return remaining.slice(0, nextHeading < 0 ? undefined : nextHeading).trim() || "- none";
 }
 
-function buildImagePrompt({ section, title, sectionText, mikukuPromptPath, mikukuPromptText }) {
+function buildImagePrompt({ section, title, sectionText, mikukuPromptPath, mikukuPromptText, design }) {
   const deviationRecord = deviationRecordFromSectionText(sectionText);
   const necessaryHands = /手指|手や指|手と指|hands?|fingers?/iu.test(deviationRecord)
     && /理由|必要|reason|because|requested|依頼|明示指定/iu.test(deviationRecord);
@@ -168,7 +169,7 @@ ${mikukuPromptText.trim()}
 
 ## Character Identity Rules
 
-- same character
+${design ? design + "\n" : ""}- same character
 - do not redesign
 - preserve character identity
 - canonical character prompt
@@ -232,6 +233,7 @@ async function main() {
   const mikukuPromptText = await readFile(mikukuPromptPath, "utf8");
   const titles = await readTodoTitles(runDir);
   const sections = await discoverSections(runDir, args.section);
+  const design = await readH2Design(runDir);
   const results = [];
 
   for (const section of sections) {
@@ -248,6 +250,7 @@ async function main() {
     const sectionText = await readFile(sectionTextPath, "utf8");
     const title = titles.get(section) ?? `(section ${section})`;
     const imagePrompt = buildImagePrompt({
+      design,
       section,
       title,
       sectionText,

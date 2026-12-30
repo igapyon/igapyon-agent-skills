@@ -8,7 +8,7 @@ import { deflateSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { extractSections } from "./section-utils.mjs";
 import { validatePngBuffer } from "./png-validation.mjs";
-import { readArticleContext } from "./article-provenance.mjs";
+import { readArticleContext, sha256 } from "./article-provenance.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const splitScript = path.join(scriptDir, "split-article-sections.mjs");
@@ -27,6 +27,38 @@ function crc32(buffer) {
   }
   return (crc ^ 0xffffffff) >>> 0;
 }
+
+test("H2 design is shared and inspection covers the selected files", async () => {
+  const root = await mkdtemp(path.join(tmpdir(), "mikuku-design-"));
+  const article = path.join(root, "draft.md");
+  await writeFile(article, "# Draft\n\n## One\nbody\n\n## Two\nmore\n");
+  run(splitScript, ["--article", article, "--out", root]);
+  const dirs = ["001", "002"].map(id => path.join(root, "sections", id));
+  for (const dir of dirs) await writeFile(path.join(dir, "section-text.md"), "Diagram");
+  const state = path.join(root, "run-state.md");
+  const compose = path.join(scriptDir, "compose-section-image-prompts.mjs");
+  await writeFile(state, "- h2-character-reference: portrait.png\n- h2-outfit:\n");
+  assert.throws(() => run(compose, ["--run-dir", root]), /h2-outfit/u);
+  await writeFile(state, "- h2-character-reference: portrait.png\n- h2-outfit: green coat\n");
+  run(compose, ["--run-dir", root]);
+  for (const dir of dirs) {
+    const prompt = await readFile(path.join(dir, "image-prompt.md"), "utf8");
+    assert.ok(prompt.includes("portrait.png") && prompt.includes("green coat"));
+  }
+  const todo = path.join(root, "TODO.md");
+  await writeFile(todo, (await readFile(todo, "utf8")).replaceAll("image-pending", "image-checked"));
+  const args = ["--run-dir", root, "--article", article, "--mode", "sections", "--section", "001"];
+  await writeFile(path.join(dirs[0], "graphic-recording.png"), onePixelPng());
+  assert.throws(() => run(applyScript, args), /review.sha256/u);
+  const names = ["graphic-recording.png", "image-prompt.md", "section-source.md"];
+  const lines = await Promise.all(names.map(async name =>
+    sha256(await readFile(path.join(dirs[0], name))) + "  " + name));
+  await writeFile(path.join(dirs[0], "review.sha256"), lines.join("\n"));
+  run(applyScript, args);
+  await writeFile(path.join(dirs[0], "image-prompt.md"), "\nchanged", { flag: "a" });
+  assert.throws(() => run(applyScript, [...args, "--apply"]), /changed since inspection/u);
+  assert.ok(!(await readFile(article, "utf8")).includes("images/"));
+});
 
 function chunk(type, data) {
   const typeBuffer = Buffer.from(type, "ascii");
