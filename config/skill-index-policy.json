@@ -10,6 +10,7 @@
     }
   ],
   "external": [
+    {"repo":"https://github.com/igapyon/miku-jtd2md-skills.git","ref":"6412b8589458531007e677082ef846a18c69b5f7","skill":"igapyon-miku-jtd2md","disposition":"remove","reason":"The skill routes directly to its bundled CLI and references.","evidence":"https://github.com/igapyon/miku-jtd2md-skills/tree/6412b8589458531007e677082ef846a18c69b5f7/skills/igapyon-miku-jtd2md"},
     {"repo":"https://github.com/igapyon/miku-daybook-skills.git","ref":"91e4d3fe518b5280aabe4b4c25604b29458b262d","skill":"igapyon-miku-daybook","disposition":"remove","reason":"SKILL.md and its workflow references route directly to the bundled materials.","evidence":"https://github.com/igapyon/miku-daybook-skills/tree/91e4d3fe518b5280aabe4b4c25604b29458b262d/skills/igapyon-miku-daybook"},
     {"repo":"https://github.com/igapyon/miku-indexgen-skills.git","ref":"cc6578a2aea71aea71955398231e249a96561e29","skill":"igapyon-miku-indexgen","disposition":"remove","reason":"Migrated source ref omits the skill inventory and retains product index generation.","evidence":"docs/maintenance/index-json-migration-inventory.md"},
     {"repo":"https://github.com/igapyon/miku-text-bundle-skills.git","ref":"4fbe80c649f084fd6dbff1ca0944adda6892cbe7","skill":"igapyon-miku-text-bundle","disposition":"remove","reason":"Migrated source ref removes the skill inventory dependency while retaining the product workflow.","evidence":"docs/maintenance/index-json-migration-inventory.md"},

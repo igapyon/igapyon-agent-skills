@@ -12,14 +12,14 @@ executable helpers where needed, so you can produce files and records you can
 inspect and continue using. Workflows for review and skill maintenance also
 help you improve the way you work with an agent.
 
-The release bundle contains **31 skills**: **12 maintained in this repository**
-and **19 bundled from pinned upstream repositories**. Install only the skills
+The release bundle contains **32 skills**: **12 maintained in this repository**
+and **20 bundled from pinned upstream repositories**. Install only the skills
 you need, including their supporting files. Many writing workflows target
 Japanese content and carry conventions from the author's work; the catalog and
 individual skills explain their scope.
 
 Download the bundle from [GitHub Releases](https://github.com/igapyon/igapyon-agent-skills/releases)
-to choose from all 31 skills. A source checkout contains the 12 internal skill
+to choose from all 32 skills. A source checkout contains the 12 internal skill
 directories; external skills are incorporated when the release bundle is built.
 
 ## Choose By Task
@@ -46,7 +46,7 @@ inputs, results, prerequisites, and an example request; the full catalog follows
 Both tables describe the complete set shipped in the release bundle. Use a skill
 name to jump to its detailed explanation, expected results, and example.
 
-### Maintained In This Repository (13)
+### Maintained In This Repository (12)
 
 | Skill | What it helps you achieve |
 | --- | --- |
@@ -63,12 +63,13 @@ name to jump to its detailed explanation, expected results, and example.
 | [igapyon-reviewer](#igapyon-reviewer) | Identify concrete issues before merging or publishing, with evidence and a clear fixing order. |
 | [igapyon-agent-skills-installer](#igapyon-agent-skills-installer) | Install or update skills from a release ZIP for Codex, Claude Code, Copilot, Gemini CLI, OpenCode, Cursor, or a shared or custom directory. |
 
-### Bundled From Upstream Repositories (18)
+### Bundled From Upstream Repositories (20)
 
 | Skill | What it helps you achieve |
 | --- | --- |
 | [igapyon-miku-ai-assistant-builder](#igapyon-miku-ai-assistant-builder) | Turn a mixed folder into reviewable knowledge files and instructions for a Copilot agent or Gemini Gem. |
 | [igapyon-miku-bpmn](#igapyon-miku-bpmn) | Discover, define, run, and refine reusable processes, including clear improvement requests for Agent Skills and apps. |
+| [igapyon-miku-jtd2md](#igapyon-miku-jtd2md) | Convert Ichitaro documents to Markdown and extract embedded images. |
 | [igapyon-miku-daybook](#igapyon-miku-daybook) | Record work in activities, retain deferred actions in todos, manage jobs with tasks, and grow thematic knowledge in topics. |
 | [igapyon-miku-indexgen](#igapyon-miku-indexgen) | Make a directory easier to navigate or consume through a generated file catalog. |
 | [igapyon-miku-json2xlsx](#igapyon-miku-json2xlsx) | Turn JSON records into an inspectable Excel workbook with an explicit account of the data layout. |
@@ -132,7 +133,7 @@ which steps to request and which results to inspect.
 
 | Path | Contents |
 | --- | --- |
-| `README.md` | A guide to the 31 skills and how to choose one. |
+| `README.md` | A guide to the 32 skills and how to choose one. |
 | `INSTALL.md` | Installation, update, and drift-check instructions. |
 | `skills/` | Complete installable skill directories, each with a `SKILL.md` entry point. |
 | `EXTERNAL_SKILLS.lock` | The upstream repositories, pinned commit SHAs, and names included in that release bundle. |
@@ -234,6 +235,12 @@ You have a copied ZOOM H4essential rehearsal recording and want to preserve a us
 **Example:** Use igapyon-ffmpeg-helper to cut the concert pieces from this rehearsal, retain adjusted WAV masters, and make a still-image video for YouTube.
 
 [Full workflow, setup, and invocation rules](skills/igapyon-ffmpeg-helper/SKILL.md).
+
+### igapyon-miku-jtd2md
+
+Convert a local Ichitaro `.jtd` document to Markdown, with optional image extraction and a conversion report. The bundled CLI requires Node.js 22 or later.
+
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-jtd2md-skills/blob/6412b8589458531007e677082ef846a18c69b5f7/skills/igapyon-miku-jtd2md/SKILL.md).
 
 ### igapyon-miku-daybook
 
