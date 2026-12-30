@@ -416,7 +416,7 @@ ZIP内の `README.md` は [src/assembly/README.md](src/assembly/README.md) を�
 
 release archive には、この repo の `skills/` に加えて、外部管理の miku-soft 系 skill も同梱します。
 外部 skill は `mvn package` の `prepare-package` フェーズで `target/release-staging/skills/` に取得し、archive 化します。
-生成した `EXTERNAL_SKILLS.lock` にrepository、ref、skill名を記録します。各skillの採用状態に沿ってsourceから配布し、外部skillのskill root indexも `config/skill-index-policy.json` に従って検査します。現在同梱する外部 Skill は19件です。補助的なファイル一覧indexは配布対象に含めず、製品が出力するindexは各製品の仕様に従って扱います。stagingでは全skillのindexを再生成しません。
+生成した `EXTERNAL_SKILLS.lock` にrepository、ref、skill名を記録します。各skillの採用状態に沿ってsourceから配布し、外部skillのskill root indexも `config/skill-index-policy.json` に従って検査します。現在同梱する外部 Skill は20件です。補助的なファイル一覧indexは配布対象に含めず、製品が出力するindexは各製品の仕様に従って扱います。stagingでは全skillのindexを再生成しません。
 取得元は `pom.xml` の `external.*` properties で固定します。
 
 同梱する外部 skill は次の通りです。
@@ -436,6 +436,7 @@ release archive には、この repo の `skills/` に加えて、外部管理�
 - `miku-project-skills` `v1.1.2`: `skills/igapyon-miku-project/`
 - `miku-score-skills` `v0.6.1`: `skills/igapyon-miku-score/`
 - `miku-toolbox-skills` `v0.4.0`: `skills/igapyon-miku-toolbox/`
+- `miku-jtd2md-skills` `v0.7.0`: `skills/igapyon-miku-jtd2md/`
 - `miku-daybook-skills` `v0.8.1`: `skills/igapyon-miku-daybook/`
 - `miku-bpmn-skills` `v0.6.6`: `skills/igapyon-miku-bpmn/`
 - `miku-scm-skills` `v1.0.1`: `skills/igapyon-miku-scm/`
