@@ -401,7 +401,7 @@ workplace/<YYYYMMDDHHmmss>-graphic-recording/
 画像生成へ進む前に、10番で作った整理テキストと20番で作った最終プロンプトの対応を監査してください。
 監査は、重要語句や吹き出しの欠落、共通スタイルの不足、手指を画面外に置く指定または例外理由の欠落、みくくの極端な縮小、吹き出しを外す指示などを確認します。
 
-可能であれば、次のスクリプトを使ってください。
+保存して自動反映する場合は生成前に次のスクリプトを使います。新しい状態テンプレートで開始した実行では、表紙の検品記録時と配置時に監査結果と現在の整理テキスト・プロンプトのハッシュを照合します。監査前に生成した候補は採用せず、監査を通した入力から生成してください。
 
 ```bash
 node "{{SKILL_DIR}}/references/graphic-recording/scripts/audit-graphic-recording-prompt.mjs" \
@@ -432,6 +432,8 @@ Sol/Lunaなど画像生成モデルを比較する場合は、[graphic-recording
 
 ### 6A. セクション別素材を一括初期化する
 
+整理テキストだけなら共通画像の指定は不要です。画像用プロンプトの作成前に、同じ実行の `run-state.md` の `h2-character-reference` に参照画像のパス、`h2-outfit` に衣装の形・色・装飾を各1行で記入します。旧形式から再開して新規生成するときも両欄を補います。40番の合成 CLI は両欄を各プロンプトに埋め込みます。
+
 `##` 見出しごとの複数枚が明示された場合、または明示的な `whole-article-then-sections` で記事全体の代表画像を採用した場合は、[graphic-recording/40-article-section-graphic-recording-batch-prompt.md](graphic-recording/40-article-section-graphic-recording-batch-prompt.md) を使います。
 
 40番では、最初に次を全対象セクション分まとめて完了してください。
@@ -459,6 +461,8 @@ node "{{SKILL_DIR}}/references/graphic-recording/scripts/compose-section-image-p
 ```
 
 ### 7A. セクション別画像を生成する
+
+生成のたびに保存済みプロンプトと両欄を照合し、同じ参照画像を画像ツールに渡します。参照を渡せない場合は制約を報告します。最初の1枚で画風、顔、衣装を確認してから後続へ進みます。共通条件を変えた場合は既存画像も再確認します。
 
 全対象セクションの `section-source.md`、処理対象セクションの `section-text.md`、`image-prompt.md` がそろったら、[graphic-recording/50-generate-section-graphic-recording-images-prompt.md](graphic-recording/50-generate-section-graphic-recording-images-prompt.md) を使って画像生成へ進みます。
 
@@ -507,7 +511,9 @@ node "{{SKILL_DIR}}/references/graphic-recording/scripts/validate-run-dir.mjs" -
 
 ### 8A. セクション別画像を検品する
 
-必要に応じて、[graphic-recording/60-inspect-section-graphic-recording-images-prompt.md](graphic-recording/60-inspect-section-graphic-recording-images-prompt.md) を使って、生成済みのセクション別画像をまとめて確認してください。
+検品・記事反映時は [60番の検品手順](graphic-recording/60-inspect-section-graphic-recording-images-prompt.md) に従います。複数の H2 画像は横に並べ、共通の参照と衣装、目の形、グラレコ調を照合し、各画像の結果を検品レポートに残します。差し替えた画像は再検品してから `image-checked` にします。
+
+「画像を入れて」と頼まれたら、検品後に [記事への反映手順](graphic-recording/publish-generated-images-to-article.md) へ進みます。検品だけの依頼は結果の記録と報告で終えます。
 
 ## 最終報告
 

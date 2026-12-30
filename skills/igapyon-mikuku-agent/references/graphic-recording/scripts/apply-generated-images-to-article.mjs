@@ -9,7 +9,7 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 import { validatePngBuffer } from "./png-validation.mjs";
-import { readArticleContext, readJsonIfExists, safeImagePath, sha256, verifyWholeSource } from "./article-provenance.mjs";
+import { readArticleContext, readH2Design, readJsonIfExists, safeImagePath, sha256, verifyPromptAudit, verifyWholeSource } from "./article-provenance.mjs";
 import {
   extractSections,
   parseTodo,
@@ -90,11 +90,15 @@ async function checkedWholeImage(runDir, context) {
     || checked.imageSha256 !== sha256(image)) {
     throw new Error("Representative image has no matching inspection record; inspect the saved image and record --stage checked.");
   }
+  if (source.auditRequired && checked.promptSha256 !== await verifyPromptAudit(runDir)) {
+    throw new Error("Representative prompt changed since inspection.");
+  }
   validatePngBuffer(image);
   return image;
 }
 
 async function readGeneratedSections(runDir, requestedIds) {
+  const design = await readH2Design(runDir);
   const todoPath = path.join(runDir, "TODO.md");
   const todoText = await readFile(todoPath, "utf8");
   const todo = parseTodo(todoText);
@@ -116,6 +120,20 @@ async function readGeneratedSections(runDir, requestedIds) {
     if (sourceSections.length !== 1) throw new Error(`Section source ${id} is not a single section.`);
     const image = await readFile(imagePath);
     validatePngBuffer(image);
+    const sectionDir = path.dirname(imagePath);
+    const reviewPath = path.join(sectionDir, "review.sha256");
+    if (design || await exists(reviewPath)) {
+      const prompt = await readFile(path.join(sectionDir, "image-prompt.md"), "utf8");
+      if (design && !prompt.includes(design)) {
+        throw new Error(`Section ${id} prompt differs from the shared H2 design.`);
+      }
+      const review = await readFile(reviewPath, "utf8");
+      const hashes = review.trim().split(/\r?\n/u).map(line => line.split(/\s+/u)[0]);
+      const expected = [image, prompt, source].map(sha256);
+      if (hashes.length !== expected.length || expected.some((hash, i) => hashes[i] !== hash)) {
+        throw new Error(`Section ${id} changed since inspection. Review the current files again.`);
+      }
+    }
     generated.push({ id, title: sourceSections[0].title, source: sourceSections[0].content, imagePath, image });
   }
   return generated;

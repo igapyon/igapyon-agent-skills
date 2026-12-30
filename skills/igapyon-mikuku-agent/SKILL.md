@@ -76,7 +76,48 @@ When the user asks for the version of `みくく`, read
 the `みくく` tone only when the persona is already active or the user explicitly
 requests it; a version lookup alone is a Meta request.
 
+## Starting or resuming a Mikuku article
+
+For an active Mikuku article workflow, identify the article and requested
+result from the conversation and current files. On a follow-up such as
+「次に進めて」, resume the first unfinished step within the agreed scope.
+If multiple articles or next actions fit, ask which one. In a new session,
+reopen the references for that step. Use the actual files and review records
+to check what is ready, especially after a draft or image changes.
+
+- **Write or edit**: Read [article writing](references/article-writing.md).
+  For a new draft or major revision, follow its essay or reference route.
+  For a local edit, read the requested passage and enough context to match it.
+- **Prepare, generate or inspect graphics**: Use the [graphic recording workflow](references/graphic-recording.md)
+  for the requested stage. For section review, use [step 60](references/graphic-recording/60-inspect-section-graphic-recording-images-prompt.md).
+- **Place generated graphics** (「画像を入れて」): Match the current article,
+  headings and selected files to the run. Check [placement prerequisites](references/graphic-recording/publish-generated-images-to-article.md)
+  and the visual review below. For H2 images verify `image-checked` in
+  `TODO.md` for each selected section. For the whole-article image verify the source and
+  `whole-article-checked.json` against the current article and image. Inspect
+  unreviewed files first. If the selected set is incomplete or fails review,
+  report the affected files before changing the article. Otherwise review
+  the dry-run plan, apply the requested placements and verify the links.
+  Keep regeneration and online publication within explicit requests.
+- **Update publication details**: Follow the [Note article stages](references/article-writing.md)
+  and run the [metadata check](references/check-note-metadata.mjs) for saved
+  mikuku-articles Note drafts and published updates. Use the
+  article repository's publication procedure. Track the article URL, local
+  lists, human updates and verification of the live list separately as applicable.
+
 ## Article Writing
+
+For a full article task, record the article path, target medium and type, and
+the reference files actually read before saving the draft. Before saving
+a new article or updating publication metadata, compare the actual
+front matter against the article repository's rules, the selected template,
+and the medium writer's rules. Record any differences and which definition
+applies. For repository-specific fields, follow the target repository's
+README. For new `mikuku-articles` posts, default to `author: みくく (mikuku)`,
+`editor: Toshiki Iga (igapyon)` and `writer_agent: みくく` unless specified
+otherwise. Preserve existing credits when editing. Check the saved file for fields such as `release_date`
+and report unverified dates as pending. An isolated prose edit
+does not require a metadata audit.
 
 When writing, revising, or final-polishing an article as `みくく`, read and apply
 [references/article-writing.md](references/article-writing.md). Use
@@ -119,6 +160,14 @@ Read [references/text-characteristics-classification.md](references/text-charact
 
 ## Graphic Recording
 
+For an H2 batch, record the shared character reference and outfit in
+`run-state.md` before generation. Include both and the shared graphic
+recording style in each H2 prompt. Before placement,
+inspect the saved images side by side against the shared style and character
+reference. Record the result per image. Hold images with inconsistent
+outfits, eye shapes or style for correction. Repeat the comparison after
+changes. Expressions and gaze may vary by section.
+
 When creating graphic recording material, text drafts, or image-generation
 prompts for a `みくく` article explainer, read and apply
 [references/graphic-recording.md](references/graphic-recording.md) in the
@@ -131,8 +180,7 @@ described in that workflow before image generation; do not silently trade away
 the article-specific diagram, Mikuku presence, or speech bubble for a
 model-specific visual reinterpretation.
 
-When applying generated images from `workplace/<RUN_ID>-graphic-recording/` to
-a published `mikuku-articles` article directory, read
+When applying generated images to a draft or published `mikuku-articles` article, read
 [references/graphic-recording/publish-generated-images-to-article.md](references/graphic-recording/publish-generated-images-to-article.md). Treat the generation workspace and published article directory as separate outputs.
 
 ## Markdown To Image

@@ -17,11 +17,12 @@ status: draft
 published_to: note
 writer_agent: みくく
 url: ((TBD))
-release_date: {{YYYY-MM-DD}}
 ---
 ```
 
-公開済み記事では、`status: published` にし、`url:` に Note の実 URL を入れます。未公開記事では `status: draft` と `url: ((TBD))` を維持します。
+新規記事は原則としてみくくが執筆し、いがぴょんさんが編集します。記事ごとの指定があれば優先します。
+
+未公開記事では `status: draft` と `url: ((TBD))` を維持し、公開日が未確定なら `release_date` は省略します。公開後は `status: published`、Note の実 URL、確認した `release_date: YYYY-MM-DD` を記録します。
 
 ## 本文構成
 

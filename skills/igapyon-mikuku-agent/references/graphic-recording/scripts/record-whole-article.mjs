@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { readArticleContext, readJsonIfExists, sha256, verifyWholeSource } from "./article-provenance.mjs";
+import { readArticleContext, readJsonIfExists, readRunState, sha256, verifyPromptAudit, verifyWholeSource } from "./article-provenance.mjs";
 import { validatePngBuffer } from "./png-validation.mjs";
 
 const usage = "Usage: node record-whole-article.mjs --run-dir <dir> --article <article.md> --stage source|checked\n";
@@ -28,11 +28,14 @@ async function main() {
         throw new Error("Image already exists; capture source in a new run before generation.");
       } catch (error) { if (error.code !== "ENOENT") throw error; }
       await mkdir(runDir, { recursive: true });
-      await writeFile(sourcePath, JSON.stringify({ version: 1, articlePath: context.articlePath, articleSha256: sha256(context.source) }, null, 2) + "\n", { flag: "wx" });
+      const source = { version: 1, articlePath: context.articlePath, articleSha256: sha256(context.source) };
+      if (/^- whole-prompt-audit-required: yes$/mu.test(await readRunState(runDir))) source.auditRequired = true;
+      await writeFile(sourcePath, JSON.stringify(source, null, 2) + "\n", { flag: "wx" });
     }
     process.stdout.write(`Source recorded: ${sourcePath}\n`);
   } else {
     const source = await verifyWholeSource(runDir, context);
+    if (source.auditRequired) source.promptSha256 = await verifyPromptAudit(runDir);
     const image = await readFile(path.join(runDir, "graphic-recording.png"));
     validatePngBuffer(image);
     const checkedPath = path.join(runDir, "whole-article-checked.json");
