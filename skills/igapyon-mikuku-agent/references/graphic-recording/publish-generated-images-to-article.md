@@ -39,6 +39,10 @@ YYYY/MM/YYYYMMDD/
 
 記事本文や画像配置を変更してよいか曖昧な場合は、推測で反映せず、ユーザーに対象記事と反映範囲を確認してください。
 
+`mikuku-articles` で新規代表画像を最初のH1より前へ配置するときは、
+dry-run と反映の両方で `--cover-before-h1` を指定します。配置済みの代表画像は
+管理記録が示す位置を維持します。H2画像の追加には `--mode sections` を使います。
+
 ## 画像コピー規則
 
 記事で参照する画像は、記事ディレクトリ直下の `images/` に置きます。
@@ -66,14 +70,23 @@ images/002.png
 
 記事本文には、実際に採用して内容確認を終えた画像だけを、対応する見出しの直後へ画像リンクとして挿入します。生成結果に画像がないセクション、`image-generated` のままのセクション、採用されていない候補は、リンクを作らず本文をそのままにします。
 
-代表画像は、通常 `## はじめに` の直後、または記事タイトル直後に置きます。
+`mikuku-articles` の新規代表画像は、front matter の後、最初の H1 の前に置きます。
+配置ヘルパーでは dry-run と反映の両方に `--cover-before-h1` を指定してください。
+管理記録がある代表画像を更新するときは、その記録の位置を保ちます。セクション画像は
+対応する `##` 見出しの直後に置きます。
 
 例:
 
 ```markdown
-## はじめに
+---
+title: 記事タイトル
+---
 
 ![記事全体の説明画像](images/000.png)
+
+# 記事タイトル
+
+## はじめに
 
 ![はじめに](images/001.png)
 ```
@@ -121,7 +134,8 @@ alt text は長くしすぎません。
 node "{{SKILL_DIR}}/references/graphic-recording/scripts/apply-generated-images-to-article.mjs" \
   --run-dir "{{RUN_OUTPUT_DIR}}" \
   --article "{{ARTICLE_PATH}}" \
-  --mode whole-article-then-sections
+  --mode whole-article-then-sections \
+  --cover-before-h1
 ```
 
 利用できるモードは `whole-article`、`sections`、`whole-article-then-sections`（または `both`）です。特定セクションだけを反映する場合は `--section 002` のように指定してください。このヘルパーが配置した画像を置き換える場合だけ `--overwrite` を追加します。`--apply` なしでは元記事も画像ファイルも変更しません。

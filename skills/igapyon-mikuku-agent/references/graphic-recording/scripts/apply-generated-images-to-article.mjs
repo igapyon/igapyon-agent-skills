@@ -18,7 +18,7 @@ import {
 
 const usage = `Usage:
   node apply-generated-images-to-article.mjs --run-dir <run-dir> --article <article.md>
-    [--mode whole-article|sections|both|whole-article-then-sections] [--section <NNN> ...] [--apply] [--overwrite]
+    [--mode whole-article|sections|both|whole-article-then-sections] [--section <NNN> ...] [--cover-before-h1] [--apply] [--overwrite]
 
 Default is a dry-run. It writes <run-dir>/article-image-placement-plan.md and
 does not change the article or copy images. --apply is required for mutation.
@@ -33,6 +33,7 @@ function parseArgs(argv) {
     else if (arg === "--article") args.article = argv[++i];
     else if (arg === "--mode") args.mode = argv[++i];
     else if (arg === "--section") args.sections.push(String(argv[++i]).padStart(3, "0"));
+    else if (arg === "--cover-before-h1") args.coverBeforeH1 = true;
     else if (arg === "--apply") args.apply = true;
     else if (arg === "--overwrite") args.overwrite = true;
     else throw new Error(`Unknown argument: ${arg}`);
@@ -163,7 +164,7 @@ function makePlan({ article, runDir, placements, dryRun }) {
     lines.push(`- ${placement.kind}: ${placement.title}`);
     lines.push(`  - source: ${placement.source}`);
     lines.push(`  - destination: ${placement.target}`);
-    lines.push(`  - action: ${placement.replaceLine >= 0 ? "replace-existing-link" : "insert-after-heading"}`);
+    lines.push(`  - action: ${placement.replaceLine >= 0 ? "replace-existing-link" : placement.beforeHeading ? "insert-before-h1" : "insert-after-heading"}`);
   }
   if (placements.length === 0) lines.push("- no image placements");
   lines.push("");
@@ -190,8 +191,15 @@ async function main() {
     const image = await checkedWholeImage(runDir, context);
     const h1 = firstH1Line(lines);
     if (h1 < 0) throw new Error("Article has no H1 title for representative image placement.");
-    const selected = chooseImagePath(lines, h1, "000.png", manifest.placements, "whole-article");
-    placements.push({ kind: "whole-article", title: "article representative", source: wholePath, image, target: selected.target, replaceLine: selected.replaceLine, line: selected.replaceLine >= 0 ? selected.replaceLine : h1 + 1 });
+    const owner = manifest.placements.find((item) => item.kind === "whole-article");
+    const selected = owner
+      ? { target: owner.target, replaceLine: lines.indexOf(owner.link) }
+      : { target: "images/000.png", replaceLine: -1 };
+    const beforeHeading = Boolean(args.coverBeforeH1);
+    if (beforeHeading && h1 === 0 && selected.replaceLine < 0) {
+      throw new Error("Before-H1 placement requires content before the H1 (such as front matter).");
+    }
+    placements.push({ kind: "whole-article", title: "article representative", source: wholePath, image, target: selected.target, replaceLine: selected.replaceLine, beforeHeading, line: selected.replaceLine >= 0 ? selected.replaceLine : beforeHeading ? h1 : h1 + 1 });
   }
 
   if (args.mode === "sections" || args.mode === "both") {

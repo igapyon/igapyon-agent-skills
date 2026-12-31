@@ -105,6 +105,34 @@ to check what is ready, especially after a draft or image changes.
   article repository's publication procedure. Track the article URL, local
   lists, human updates and verification of the live list separately as applicable.
 
+## 原稿の仕上げ
+
+原稿が進んでいる場合は、現在の正本と依頼された工程を確認し、そこから始めます。
+以下は進行の目安です。原稿を直したら、その変更が影響する確認だけをやり直します。
+エージェントが済んだ工程と残りを短く伝えます。
+
+1. **みくく風味を整える**。利用者が指定した過去記事を優先し、指定がなければ
+   `mikuku-articles` の採用済み原稿から題材や語り口の近い2〜3本を目安に読みます。
+   書き出しの距離感、具体例、立ち止まって判断を見直す場面、結びの余韻を観察し、
+   今の原稿に合う要素を活かします。作業後に参照記事と活かした箇所を短く報告します。
+2. **技術レビュー**。用語、根拠、例の挙動を照合し、未確認事項を示します。
+   技術上の主張を直したら、影響する説明と図を確認し直します。
+3. **画像の生成・検品**。生成前に代表画像と対象H2の番号・挿入位置・既存画像の扱いを
+   計画し、現在の原稿に照らして採用画像を確認します。
+4. **記事に反映**。同じ配置方針で検品済み画像を反映し、リンクと既存画像の保持を確認します。
+   H2画像の追加では代表画像を保持します。
+5. **掲載情報と記事一覧を更新**。公開が完了したら、`igapyon-note-writer` と
+   [Note記事の保存・再開手順](references/article-writing.md) に沿って日付とURLを正本へ記録し、
+   `mikuku-articles/README.md` のテーマ別・全記事一覧と note 記事一覧の正本を同期します。
+   人間がNote一覧ページを更新した後、公開ページの題名・日付・リンク・カテゴリ・順序を照合します。
+   掲載準備中は `igapyon-note-writer` で準備を続け、準備済みなら利用者の公開を待ちます。
+   公開日とURLを確認してローカルの一覧を同期し、利用者による Note 一覧ページの更新を待ちます。
+   公開済み記事の一覧項目を訂正した場合も同期します。公開一覧を取得できない場合や
+   正本と一致しない場合は、照合未了と伝えます。
+
+みくく記事の構成・語り・推敲は本スキルが担当し、Note固有の体裁と公開情報は
+`igapyon-note-writer` に引き継ぎます。
+
 ## Article Writing
 
 For a full article task, record the article path, target medium and type, and
