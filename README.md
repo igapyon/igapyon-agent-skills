@@ -424,7 +424,7 @@ activities, show its evidence, then run a parent Process and record its human
 handoffs and result. Or use it to prepare an improvement request from a problem
 you encountered while using an Agent Skill or app.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-bpmn-skills/blob/5da6a37c54a7b70a1bcda668aff394b752d24a1f/skills/igapyon-miku-bpmn/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-bpmn-skills/blob/7d7abd060fce85b9e22d46b966fc483620f6e2a1/skills/igapyon-miku-bpmn/SKILL.md).
 
 ### igapyon-miku-ai-assistant-builder
 
