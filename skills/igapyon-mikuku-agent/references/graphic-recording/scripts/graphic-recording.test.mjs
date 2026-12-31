@@ -272,6 +272,29 @@ test("whole-article mode uses the direct representative image and its checked st
   assert.equal(await readFile(article, "utf8"), result);
 });
 
+test("cover-before-h1 places a new representative after front matter and section additions preserve it", async () => {
+  const original = "---\ntitle: Test\n---\n\n# Test\n\n## One\nbody\n";
+  const { runDir, article, args } = await wholeFixture(original);
+  run(splitScript, ["--article", article, "--out", runDir]);
+  const todoPath = path.join(runDir, "TODO.md");
+  await writeFile(todoPath, (await readFile(todoPath, "utf8")).replaceAll("image-pending", "image-checked"));
+  await writeFile(path.join(runDir, "sections/001/graphic-recording.png"), onePixelPng());
+
+  const placementArgs = [...args, "--mode", "both", "--cover-before-h1"];
+  run(applyScript, placementArgs);
+  const plan = await readFile(path.join(runDir, "article-image-placement-plan.md"), "utf8");
+  assert.match(plan, /action: insert-before-h1/u);
+  assert.equal(await readFile(article, "utf8"), original);
+
+  run(applyScript, [...placementArgs, "--apply"]);
+  const placed = await readFile(article, "utf8");
+  assert.match(placed, /^---\ntitle: Test\n---\n{2,}!\[article representative\]\(images\/000\.png\)\n{2,}# Test/u);
+  assert.equal((await readArticleContext(article)).source, original);
+  assert.match(placed, /## One\n\n!\[One\]\(images\/001\.png\)/u);
+  run(applyScript, [...args, "--mode", "sections", "--section", "001", "--overwrite", "--apply"]);
+  assert.equal(await readFile(article, "utf8"), placed);
+});
+
 async function wholeFixture(content = "# Test\n\nintro\n") {
   const root = await mkdtemp(path.join(tmpdir(), "mikuku-provenance-"));
   const runDir = path.join(root, "run");
