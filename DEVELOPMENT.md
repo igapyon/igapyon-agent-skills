@@ -437,7 +437,7 @@ release archive には、この repo の `skills/` に加えて、外部管理�
 - `miku-score-skills` `v0.6.1`: `skills/igapyon-miku-score/`
 - `miku-toolbox-skills` `v0.4.0`: `skills/igapyon-miku-toolbox/`
 - `miku-jtd2md-skills` `v0.7.1`: `skills/igapyon-miku-jtd2md/`
-- `miku-daybook-skills` `v0.9.1`: `skills/igapyon-miku-daybook/`
+- `miku-daybook-skills` `v0.9.2`: `skills/igapyon-miku-daybook/`
 - `miku-bpmn-skills` `v0.6.6`: `skills/igapyon-miku-bpmn/`
 - `miku-scm-skills` `v1.0.1`: `skills/igapyon-miku-scm/`
 - `miku-review-skills` `v0.1.1`: `skills/igapyon-miku-review/`

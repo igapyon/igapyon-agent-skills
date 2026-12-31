@@ -68,7 +68,7 @@ name to jump to its detailed explanation, expected results, and example.
 | Skill | What it helps you achieve |
 | --- | --- |
 | [igapyon-miku-ai-assistant-builder](#igapyon-miku-ai-assistant-builder) | Turn a mixed folder into reviewable knowledge files and instructions for a Copilot agent or Gemini Gem. |
-| [igapyon-miku-bpmn](#igapyon-miku-bpmn) | Discover, define, run, and refine reusable processes, including clear improvement requests for Agent Skills and apps. |
+| [igapyon-miku-bpmn](#igapyon-miku-bpmn) | Discover and run reusable process definitions in split-v1 BPMN, Markdown, and Mermaid files; use supported markdown-v2 flows and refine processes from evidence. |
 | [igapyon-miku-daybook](#igapyon-miku-daybook) | Record work in activities, retain deferred actions in todos, manage jobs with tasks, and grow thematic knowledge in topics. |
 | [igapyon-miku-indexgen](#igapyon-miku-indexgen) | Make a directory easier to navigate or consume through a generated file catalog. |
 | [igapyon-miku-json2xlsx](#igapyon-miku-json2xlsx) | Turn JSON records into an inspectable Excel workbook with an explicit account of the data layout. |
@@ -268,7 +268,7 @@ You can start, continue, and resume work from dated activities alone. Keep actio
 - Keep topics outside the date hierarchy under root `topics/`, directly there or in useful subdirectories. Save without settling a category, use links for overlapping themes, and keep existing paths stable.
 - Consolidate a particular job into a task when requested, keeping work state and next actions easy to find. Current conclusions and selected decision history are both valid strategies; when the intended strategy is unclear, confirm the choice before writing the task.
 - Keep existing attachment paths stable. For new attachments, prefer a clearly related existing task; otherwise use the activity's identifier without creating a task just for storage. A later task links to those files at their saved paths.
-- Resume from an activity or a named legacy waypoint. Share an activity link and the intended scope for a new handoff.
+- Resume from activity records for ordinary history and resumption. Use a legacy waypoint only when explicitly requested, and share an activity link and intended scope for a new handoff.
 - Use a repository or directory as a daybook, and resume related project work from another path while keeping references one-way from daybook to project.
 - Keep temporary work files in an ignored, date-scoped `workplace/YYYYMMDD/` tree, grouping skill-specific files below it; use an external temporary directory when the path is not ignored.
 - Generate day-plan snapshots from task and schedule records; open todos remain separately available in work overviews. Explicitly check whether a supplied URL relates to an existing task.
@@ -413,7 +413,7 @@ process through use.
   recorded actions from plans and mark inferences.
 - Define processes with task instructions and BPMN structure; run saved
   processes or compose a parent Process that calls selected processes in order.
-- Drive supported sequential markdown-v2 process steps using the bundled CLI.
+- Define split-v1 processes in adjacent BPMN and Markdown files with a Mermaid diagram generated from BPMN; run them through the bundled Node.js CLI. Continue supported sequential markdown-v2 flows using the CLI.
 - Prepare work for later process discovery by recording meaningful action
   groups in Detailed Activity Mode.
 - Guide human User Tasks one operation at a time or as a group, check reports,
@@ -424,9 +424,7 @@ process through use.
   request for its development team, with an optional send-and-confirm flow.
 - Follow the target project's temporary-file rules when process runs need scratch files.
 
-**Scope and prerequisites:** igapyon-miku-daybook is used for discovering
-processes from activities and for recording runs when requested. The skill is a
-workflow layer and does not require a standalone CLI.
+**Scope and prerequisites:** igapyon-miku-daybook activities support process discovery. The bundled Node.js CLI runs split-v1 and supported markdown-v2 definitions; local Service Task handlers require explicit trust and `--allow-handlers`.
 
 **Example:** Use miku-bpmn to discover a reusable process from selected
 activities, show its evidence, then run a parent Process and record its human
