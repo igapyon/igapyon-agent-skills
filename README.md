@@ -273,7 +273,7 @@ You can start, continue, and resume work from dated activities alone. Keep actio
 
 **Example:** Use igapyon-miku-daybook to record today's investigation in an activity and keep the separately needed configuration fix as a todo, linking to that activity.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-daybook-skills/blob/8771a09eb54679889e6bad0c5c5d51d547a60645/skills/igapyon-miku-daybook/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-daybook-skills/blob/b6e237077363dd90e70398049f3f9540edf843a8/skills/igapyon-miku-daybook/SKILL.md).
 
 ### igapyon-miku-soft-developer
 
