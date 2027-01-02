@@ -14,7 +14,7 @@ Receive the explicit release workflow request and absolute repository path. Reus
 
 ## CheckUpdates [miku:bpmn:task:CheckUpdates]
 
-Inspect branch and worktree. Use scripts/check-bundled-updates.mjs and the update procedure in DEVELOPMENT.md to compare upstream default-branch HEADs and recorded pins. Retain the exact SHA per source. Stop if no update is available, results are incomplete, or unrelated changes would be included in the commit.
+Inspect branch and worktree. Use scripts/check-bundled-updates.mjs and the update procedure in DEVELOPMENT.md to compare upstream default-branch HEADs and recorded pins. Retain the exact SHA per source. If the script reports that GitHub authentication is required, ask the user to run `gh auth login` and rerun it before responding. Stop if no update is available, results are incomplete, or unrelated changes would be included in the commit.
 
 ```miku
 output_schema: {type: object, properties: {route: {enum: [continue, stop]}}, required: [route]}
@@ -94,10 +94,18 @@ Follow the recorded outcome.
 
 ## VerifyDraft [miku:bpmn:task:VerifyDraft]
 
-Verify SyncPush published the branch and produced a Draft PR for the intended head. Return its URL and published head. If only PR creation is unresolved, use the saved SCM operation to reconcile that stage before advancing.
+Verify SyncPush published the branch and produced a Draft PR for the intended head. Return its URL and the full 40-character published head SHA with continue. If only PR creation is unresolved, use the saved SCM operation to reconcile that stage before advancing.
 
 ```miku
-output_schema: {type: object, properties: {route: {enum: [continue, stop]}, url: {type: string}, head: {type: string}}, required: [route]}
+output_schema:
+  type: object
+  properties:
+    route: {enum: [continue, stop]}
+    url: {type: string, minLength: 1}
+    head: {type: string, pattern: '^[0-9a-f]{40}$'}
+  required: [route]
+  if: {properties: {route: {const: continue}}}
+  then: {required: [url, head]}
 ```
 
 ## VerifyDraftRoute [miku:bpmn:exclusiveGateway:VerifyDraftRoute]
@@ -130,10 +138,18 @@ Follow the recorded outcome.
 
 ## VerifyMerge [miku:bpmn:task:VerifyMerge]
 
-Verify the same PR was merged and resolve its exact merge commit on the target base. Derive the tag from the verified project version and repository policy. Return the tag and commit. Stop for an existing tag pointing elsewhere.
+Verify the same PR was merged and resolve its exact merge commit on the target base. Derive the tag from the verified project version and repository policy. Return the tag and the full 40-character merge commit SHA with continue. Stop for an existing tag pointing elsewhere.
 
 ```miku
-output_schema: {type: object, properties: {route: {enum: [continue, stop]}, tag: {type: string}, commit: {type: string}}, required: [route]}
+output_schema:
+  type: object
+  properties:
+    route: {enum: [continue, stop]}
+    tag: {type: string, minLength: 1}
+    commit: {type: string, pattern: '^[0-9a-f]{40}$'}
+  required: [route]
+  if: {properties: {route: {const: continue}}}
+  then: {required: [tag, commit]}
 ```
 
 ## VerifyMergeRoute [miku:bpmn:exclusiveGateway:VerifyMergeRoute]

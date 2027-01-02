@@ -1,6 +1,6 @@
 ---
 title: miku-soft developer maintenance documents
-description: "Maintainer-only plans, audits, and migration records for the shared miku-soft developer skill."
+description: "Maintainer entry point, adoption workflow, and record placement rules for the shared miku-soft developer skill."
 topics:
   - miku-soft
   - maintenance
@@ -12,7 +12,7 @@ audience:
   - maintainer
   - agent
 created: 2026-07-31
-updated: 2026-10-22
+updated: 2027-01-03
 sources:
   - type: human-input
     role: primary
@@ -22,23 +22,17 @@ sources:
 
 # miku-soft Developer Maintenance Documents
 
-This directory contains maintainer-facing plans and audit records for
-igapyon-miku-soft-developer itself.
+This directory contains the maintainer entry point and the operational
+maintenance workflow for igapyon-miku-soft-developer itself.
 
-Dated plans and audits here are evidence, not normative miku-soft product
+Dated plans and audits are kept in the igapyon-agent-skills source repository,
+under `docs/maintenance/miku-soft-developer/`, and are not distributed with the
+skill. They are evidence, not normative miku-soft product
 rules. Normal project work uses SKILL.md and references/. The
 [maintenance adoption workflow](adoption-workflow.md) is an operational
 workflow explicitly referenced by the maintenance entry point; it applies
 already-approved rules, not pending audit proposals. A proposed product rule
 moves into references/ or assets/ only after approval and verification.
-
-## Current Dated Work
-
-- [2026-10-22 skill review and correctness repairs](2026-10-22-skill-review.md)
-- [2026-10-22 Luna implementation plan](2026-10-22-luna-implementation-plan.md) — implemented slice and gated follow-ups.
-- [Rule ownership inventory](2026-10-22-rule-ownership.md) — current owners, retained callsite summaries, and deduplication decisions.
-- [Luna execution record](2026-10-22-luna-execution-record.md) — scope, environment, verification results, and remaining gates.
-- [2026-07-31 reference and GitHub Actions audit](2026-07-31-reference-actions-audit/README.md)
 
 ## Routine Adoption
 
@@ -61,7 +55,7 @@ changes still require a dedicated migration.
 
 ## Placement Rules
 
-Use this directory for:
+Use `docs/maintenance/miku-soft-developer/` at the source repository root for:
 
 - dated reference-system audits;
 - proposed document taxonomy and path migrations;
@@ -69,7 +63,7 @@ Use this directory for:
 - pending policy decisions and implementation backlogs; and
 - evidence summaries needed to resume maintenance safely.
 
-Do not use this directory for:
+Do not put the following there:
 
 - ordinary product-specific TODO items;
 - current normative architecture rules;

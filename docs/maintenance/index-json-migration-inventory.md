@@ -1,5 +1,10 @@
 # index.json migration inventory
 
+> 2027-01-03 update: the Qiita writer index, its generator JARs, the generation
+> step, and the drift check were removed at the maintainer's request. No internal
+> skill adopts an index now. The text below records the earlier migration and the
+> 2026-10-14 retention decision, which this update supersedes.
+
 Status: IDX-00 through IDX-07 are implemented. Fourteen internal inventories were removed; the Qiita writer inventory is retained for optional cross-topic discovery based on the Luna comparison below. All ten external source changes are pinned by immutable commit SHA with `remove` dispositions. The root policy suite, package, and release archive checker pass against those pins. The source commits were pushed through the task's miku-scm workflow; no Release or skill deployment was performed.
 
 ## Second self-review and archive repair (2026-10-11)

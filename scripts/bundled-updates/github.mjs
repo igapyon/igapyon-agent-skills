@@ -1,11 +1,22 @@
 export const MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
 
-export async function requestJson(url, { fetchImpl = fetch, timeoutMs = 15000, maxBytes = MAX_RESPONSE_BYTES } = {}) {
+const AUTH_GUIDANCE = "GitHub authentication is required. Run `gh auth login` (check with `gh auth status`), or set GH_TOKEN, then retry.";
+
+export async function resolveGithubToken({ exec, cwd, env = process.env }) {
+  const fromEnv = (env.GH_TOKEN || env.GITHUB_TOKEN || "").trim();
+  if (fromEnv) return fromEnv;
+  let token = "";
+  try { token = (await exec("gh", ["auth", "token", "--hostname", "github.com"], { cwd })).toString("utf8").trim(); } catch {}
+  if (!token) throw new Error(AUTH_GUIDANCE);
+  return token;
+}
+
+export async function requestJson(url, { token = null, fetchImpl = fetch, timeoutMs = 15000, maxBytes = MAX_RESPONSE_BYTES } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let reader;
   try {
-    const response = await fetchImpl(url, { headers: { accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2026-03-10", "User-Agent": "igapyon-agent-skills-update-check" }, signal: controller.signal, redirect: "error" });
+    const response = await fetchImpl(url, { headers: { accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2026-03-10", "User-Agent": "igapyon-agent-skills-update-check", ...(token && new URL(url).origin === "https://api.github.com" ? { authorization: `Bearer ${token}` } : {}) }, signal: controller.signal, redirect: "error" });
     if (response.status === 404) return { status: "not-found" };
     if (!response.ok) throw new Error(`http-${response.status}`);
     const length = response.headers?.get?.("content-length");

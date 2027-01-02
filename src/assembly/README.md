@@ -12,8 +12,8 @@ executable helpers where needed, so you can produce files and records you can
 inspect and continue using. Workflows for review and skill maintenance also
 help you improve the way you work with an agent.
 
-This archive contains **31 Agent Skills**: **12 maintained in the
-igapyon-agent-skills repository** and **19 bundled from pinned upstream
+This archive contains **32 Agent Skills**: **12 maintained in the
+igapyon-agent-skills repository** and **20 bundled from pinned upstream
 repositories**. Install only the skills you need, including their supporting
 files. Many writing workflows target Japanese content and carry conventions
 from the author's work; the catalog and individual skills explain their scope.
@@ -69,6 +69,7 @@ name to jump to its detailed explanation, expected results, and example.
 | --- | --- |
 | [igapyon-miku-ai-assistant-builder](#igapyon-miku-ai-assistant-builder) | Turn a mixed folder into reviewable knowledge files and instructions for a Copilot agent or Gemini Gem. |
 | [igapyon-miku-bpmn](#igapyon-miku-bpmn) | Discover and run reusable process definitions in split-v1 BPMN, Markdown, and Mermaid files; use supported markdown-v2 flows and refine processes from evidence. |
+| [igapyon-miku-jtd2md](#igapyon-miku-jtd2md) | Convert Ichitaro documents to Markdown and extract embedded images. |
 | [igapyon-miku-daybook](#igapyon-miku-daybook) | Record work in activities, retain deferred actions in todos, manage jobs with tasks, and grow thematic knowledge in topics. |
 | [igapyon-miku-indexgen](#igapyon-miku-indexgen) | Make a directory easier to navigate or consume through a generated file catalog. |
 | [igapyon-miku-json2xlsx](#igapyon-miku-json2xlsx) | Turn JSON records into an inspectable Excel workbook with an explicit account of the data layout. |
@@ -94,11 +95,11 @@ After extracting `igapyon-agent-skills-<version>.zip`, open the
 
 | Path | Contents |
 | --- | --- |
-| `README.md` | This overview and the complete catalog of 31 skills. |
+| `README.md` | This overview and the complete catalog of 32 skills. |
 | `INSTALL.md` | Instructions for installing, updating, and checking selected skills. |
 | `LICENSE` | Distribution license. Preserve additional license and attribution files within skills. |
-| `EXTERNAL_SKILLS.lock` | Upstream repositories, pinned commit SHAs, and names of the 19 externally maintained skills. |
-| `skills/` | The 31 installable skill directories in the catalog. |
+| `EXTERNAL_SKILLS.lock` | Upstream repositories, pinned commit SHAs, and names of the 20 externally maintained skills. |
+| `skills/` | The 32 installable skill directories in the catalog. |
 
 The release ZIP records every outer archive entry at `00:00:00 UTC` on the UTC
 date when the Maven build started. ZIP timestamps do not store a timezone.
@@ -136,8 +137,9 @@ For Note articles, `igapyon-mikuku-agent` handles the article body;
 management. Each included skill's `SKILL.md` defines its supported workflow
 and activation rules.
 
-To run miku-bpmn's saved release process, say `miku-bpmn コミットして push して`;
-include any target, version, or scope limits with the request.
+To run miku-bpmn's saved release process, name it (P00002) or ask for a
+release, and include any target, version, or scope limits. A request only to
+commit and push does not start the release process.
 
 ## Before You Use A Skill
 
@@ -249,6 +251,12 @@ You have a copied ZOOM H4essential rehearsal recording and want to preserve a us
 **Example:** Use igapyon-ffmpeg-helper to cut the concert pieces from this rehearsal, retain adjusted WAV masters, and make a still-image video for YouTube.
 
 [Full workflow, setup, and invocation rules](skills/igapyon-ffmpeg-helper/SKILL.md).
+
+### igapyon-miku-jtd2md
+
+Convert a local Ichitaro `.jtd` document to Markdown, with optional image extraction and a conversion report. The bundled CLI supports Node.js 22 or later or Java 8 or later.
+
+[Full workflow, setup, and invocation rules](skills/igapyon-miku-jtd2md/SKILL.md).
 
 ### igapyon-miku-daybook
 

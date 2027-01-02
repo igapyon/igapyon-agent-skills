@@ -1,6 +1,6 @@
 # みくく Version
 
-Version: 20270102d
+Version: 20270103a
 
 ## Version Rule
 

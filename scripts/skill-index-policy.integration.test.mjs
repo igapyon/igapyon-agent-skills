@@ -18,7 +18,7 @@ function fixture(context, { skills = ["retained-skill", "without-index"], adopte
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "skill-index-integration-"));
   context.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, "scripts"));
-  for (const script of ["skill-index-policy.mjs", "generate-skill-indexes.mjs", "check-generated-indexes.mjs", "check-release-archive.mjs", "release-archive-files.mjs", "skill-reference-routes.mjs", "record-release-archive-timestamp.mjs", "zip-entry-timestamps.mjs"]) {
+  for (const script of ["skill-index-policy.mjs", "check-release-archive.mjs", "release-archive-files.mjs", "skill-reference-routes.mjs", "record-release-archive-timestamp.mjs", "zip-entry-timestamps.mjs"]) {
     const source = path.join(projectRoot, "scripts", script);
     if (fs.existsSync(source)) fs.copyFileSync(source, path.join(root, "scripts", script));
   }
@@ -136,9 +136,6 @@ function runArchive(material, entries) {
   const archive = path.join(material.root, "fixture.zip");
   writeZip(archive, entries);
   return spawnSync(process.execPath, [path.join(material.root, "scripts", "check-release-archive.mjs"), archive], { encoding: "utf8" });
-}
-function runScript(material, script, options = {}) {
-  return spawnSync(process.execPath, [path.join(material.root, "scripts", script)], { cwd: material.root, encoding: "utf8", ...options });
 }
 function replace(entries, suffix, data) { entries.find((entry) => entry.name.endsWith(suffix)).data = data; }
 function remove(entries, suffix) {
@@ -320,43 +317,6 @@ test("external legacy requires its pinned index", (context) => {
   assert.match(result.stderr, /adopted but missing/);
 });
 
-test("zero adopted indexes skips generation even when Java is unavailable", (context) => {
-  const material = fixture(context, { adopted: [] });
-  const result = runScript(material, "generate-skill-indexes.mjs", { env: { ...process.env, PATH: material.root } });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /generation skipped/);
-  for (const skill of material.skills) assert.equal(fs.existsSync(path.join(material.root, "skills", skill, "index.json")), false);
-});
-test("multiple adopted indexes are generated without touching an unadopted skill", (context) => {
-  const material = fixture(context, { skills: ["first-skill", "second-skill", "without-index"], adopted: ["first-skill", "second-skill"] });
-  fs.mkdirSync(path.join(material.root, "lib"));
-  fs.copyFileSync(path.join(projectRoot, "lib", "miku-indexgen-1.6.2.jar"), path.join(material.root, "lib", "miku-indexgen-1.6.2.jar"));
-  const result = runScript(material, "generate-skill-indexes.mjs");
-  assert.equal(result.status, 0, result.stderr);
-  for (const skill of material.adopted) {
-    const index = JSON.parse(fs.readFileSync(path.join(material.root, "skills", skill, "index.json"), "utf8"));
-    assert.ok(index.files.some((entry) => entry.path === "SKILL.md"));
-  }
-  assert.equal(fs.existsSync(path.join(material.root, "skills", "without-index", "index.json")), false);
-});
-
-test("generated check accepts removed inventories and rejects retained index drift", (context) => {
-  const material = fixture(context);
-  const retained = path.join(material.root, "skills", "retained-skill", "index.json");
-  const removed = path.join(material.root, "skills", "without-index", "index.json");
-  fs.writeFileSync(retained, indexText()); fs.writeFileSync(removed, indexText());
-  for (const args of [["init", "-q"], ["add", "."], ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.test", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", "commit", "-qm", "Fixture baseline"]]) {
-    const result = spawnSync("git", args, { cwd: material.root, encoding: "utf8" });
-    assert.equal(result.status, 0, result.stderr);
-  }
-  fs.rmSync(removed);
-  assert.equal(runScript(material, "check-generated-indexes.mjs").status, 0);
-  fs.writeFileSync(retained, indexText({ files: [] }));
-  const result = runScript(material, "check-generated-indexes.mjs");
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /drift detected/);
-});
-
 const invalidPolicies = [
   ["unknown schema", (p) => { p.schemaVersion = 2; }],
   ["unknown root key", (p) => { p.unknown = true; }],
@@ -374,14 +334,10 @@ const invalidPolicies = [
   ["legacy without nextAction", (p) => { delete p.external[0].nextAction; }],
 ];
 for (const [label, mutate] of invalidPolicies) {
-  test(`policy rejects ${label} before generation`, (context) => {
+  test(`policy rejects ${label}`, (context) => {
     const material = fixture(context), policy = structuredClone(material.policy);
     mutate(policy);
     assert.throws(() => validateSkillIndexPolicy(policy, { internalSkills: material.skills,
       externalSkills: [{ repo, ref: "v1.0", skill: externalSkill }] }));
-    fs.writeFileSync(path.join(material.root, "config", "skill-index-policy.json"), JSON.stringify(policy));
-    const result = runScript(material, "generate-skill-indexes.mjs", { env: { ...process.env, PATH: material.root } });
-    assert.equal(result.status, 1);
-    assert.doesNotMatch(result.stderr, /Could not run miku-indexgen/);
   });
 }

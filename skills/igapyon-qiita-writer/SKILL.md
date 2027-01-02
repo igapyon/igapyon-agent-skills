@@ -138,7 +138,7 @@ Qiita 記事を新規作成・更新する場合は、`skills/igapyon-qiita-writ
 - `references/mikuproject/`
 - `references/mikuscore/`
 
-記事候補は対象directoryのファイル名・本文検索や、既知の参照先から探します。複数の記事群を見渡す際は、横断探索用の[index.json](index.json)のpath・directory・title（ある場合）・summaryも任意に利用できます。summaryは先頭見出しなどから生成した短い情報で、記事内容の要約とは限りません。選択した記事の原文で内容を確認してください。
+記事候補は `references/` 配下のファイル名・本文検索や、既知の参照先から探します。全体を解説する記事と題材集（ファイル名に `topic-bank` を含むもの）を区別し、選択した記事の原文で内容を確認してください。
 
 CLI リファレンス記事を書く場合は、次の pattern を先に参照します。
 

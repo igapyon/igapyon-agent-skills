@@ -196,7 +196,7 @@ Run serially:
   so does not delay the requested result.
 
 The detailed decision rule is the
-[maintenance adoption workflow](../adoption-workflow.md). Skipping uplift does
+[maintenance adoption workflow](../../../../skills/igapyon-miku-soft-developer/docs/maintenance/adoption-workflow.md). Skipping uplift does
 not skip verification of the requested change.
 
 ## Completion Definition

@@ -34,6 +34,12 @@ jobs:
       - name: Check skill index policy and reference routes
         run: npm run test:skill-index-policy
 
+      - name: Check version alignment rules
+        run: npm run test:version-alignment
+
+      - name: Check bundled update collector
+        run: npm run test:bundled-updates
+
       - name: Build release archive
         run: mvn clean package
 

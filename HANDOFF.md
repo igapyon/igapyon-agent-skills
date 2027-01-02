@@ -12,65 +12,29 @@ update_when:
 
 # Handoff
 
-## Repository state (2026-11-13)
+## Where to find the current state
 
-The worktree is on branch `devel-tiga1113jeb`, one commit ahead of
-`origin/devel`, at HEAD `9b576ad96cc1fcbc44fb15a645921ba80ffd3345`. The current
-packaging changes are uncommitted. `pom.xml` is now `1.20261113.4`, aligned
-with Mikuku `20261113d`.
+Read these sources directly instead of relying on values copied here:
 
-## Completed in the worktree: miku-scm bundle inclusion
+- Branch, commits, and uncommitted changes: `git status` and `git log`
+- Repository version and external Skill pins: `pom.xml`
+- Published versions: the `v*` tags and GitHub Releases
+- Unfinished work: `TODO.md`
+- Reasons for past choices: `DECISIONS.md`
 
-The canonical source, tests, and CI for `igapyon-miku-scm` remain in
-[miku-scm-skills](https://github.com/igapyon/miku-scm-skills). At the user's
-explicit request, only `igapyon-miku-scm` is bundled again, pinned to v0.8.3 at
-`fe551dc33293a53df4e2b929a108f36d1c8b2be1`; `igapyon-github-writer` remains
-separately distributed. Root and archive catalogs, INSTALL, and the daybook
-Issue-intake instructions are aligned.
+## Facts that are easy to get wrong
 
-`mvn package` generated
-`target/igapyon-agent-skills-1.20261113.4.zip`. The archive checker accepted
-13 internal + 14 external = 27 Skills (timestamp `2026-11-13T00:00:00Z`), and
-the staged miku-scm directory matched the pinned source tree. Policy tests
-passed 77/77, version alignment 5/5, and `git diff --check` passed. No commit,
-push, tag, or Release publication was performed.
+- `igapyon-miku-scm` is bundled from
+  [miku-scm-skills](https://github.com/igapyon/miku-scm-skills) and can draft PR,
+  Release, and About text. The same upstream repository also holds the
+  independent `igapyon-github-writer` Skill, which this bundle does not include.
+- `igapyon-miku-daybook` is maintained in
+  [miku-daybook-skills](https://github.com/igapyon/miku-daybook-skills). The
+  `daybook-*` plans in `docs/plans/` are historical.
+- `scripts/check-bundled-updates.mjs` only reads and reports. Pin updates follow
+  `DEVELOPMENT.md`. It uses the `gh` login or `GH_TOKEN`. If it reports that
+  authentication is required, ask the user to run `gh auth login`.
 
-Earlier migration history remains in `TODO.md`. Do not modify miku-scm's
-canonical source from this repository.
-
-## Active work: upstream Skill update collector
-
-PR #444 added `scripts/check-bundled-updates.mjs`, its configuration and
-GitHub helpers, focused tests, and implementation plans. The collector reads
-the declared upstream pins, checks default-branch HEAD and latest Release,
-compares distributed Skill files from Git trees, and saves run evidence and a
-short summary. Self-review fixes cover input snapshot/hash checks, response
-size bounds, metadata validation, invalid distributed materials, and partial
-results.
-
-The collector implementation record reports these checks passing:
-
-- `npm run test:bundled-updates` — 8/8
-- `npm run test:skill-index-policy` — 77/77
-- `npm run test:version-alignment` — 5/5
-- `git diff --check`
-
-They were not rerun for the miku-scm bundle task. BUC-02 through BUC-08 remain
-open, including paired-SHA caching, broader concurrency and failure fixtures,
-CI and `DEVELOPMENT.md` integration, a live-repository smoke run, and effect
-measurements. No live upstream check, pin update, or Maven package was done for
-PR #444; the later miku-scm package update is a separate explicit task. Resume
-from the collector entry in `TODO.md` and the
-[implementation plan](docs/plans/bundled-skill-update-check-node-luna-implementation.md).
-Keep this collector read-only: do not apply discovered pin updates as part of
-its implementation.
-
-## Daybook context
-
-The November 11 URL/conversation capture and one-way repository-reference
-updates are in source. Real-dialogue behavior remains unverified; see
-`TODO.md` and `docs/plans/daybook-url-and-conversation-activity-capture.md`.
-The November 8 Node.js-only runtime and YAML compatibility work is also in
-source; its recorded verification status is in `TODO.md`.
-
+Older handoff notes are in
+[the handoff history](docs/maintenance/2026-10-26-handoff-history.md) and in Git.
 Do not delete installed Skills or unrelated local `workplace/` data.

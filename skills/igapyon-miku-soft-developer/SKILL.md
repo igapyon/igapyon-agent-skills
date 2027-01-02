@@ -46,8 +46,9 @@ reviews do not require applying repository conventions.
 
 When maintaining this shared skill's own reference taxonomy, starter policy,
 or cross-repository GitHub Actions guidance, read
-[docs/maintenance/README.md](docs/maintenance/README.md). Dated audits preserve
-evidence and pending proposals; they do not override current references. The
+[docs/maintenance/README.md](docs/maintenance/README.md). Dated audits are
+kept in the source repository; they preserve evidence and pending proposals and
+do not override current references. The
 maintenance adoption workflow linked there governs only maintenance work.
 
 Keep this `SKILL.md` lean. Put detailed policy, architecture rules, and operational steps in `references/`.

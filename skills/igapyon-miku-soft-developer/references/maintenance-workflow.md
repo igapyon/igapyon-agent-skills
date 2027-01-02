@@ -19,9 +19,9 @@ Then inspect git status.
 When the maintenance target is `igapyon-miku-soft-developer` itself, and the
 work concerns reference taxonomy, shared starter policy, GitHub Actions
 normalization, or a previous audit decision, read
-[../docs/maintenance/README.md](../docs/maintenance/README.md). Keep dated
-planning evidence there until an approved rule is promoted into `references/`
-or `assets/`.
+[../docs/maintenance/README.md](../docs/maintenance/README.md). Keep
+dated planning evidence in the source repository location named there until an
+approved rule is promoted into `references/` or `assets/`.
 
 ## No Specific Change Requested
 

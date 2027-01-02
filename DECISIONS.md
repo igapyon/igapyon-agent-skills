@@ -15,6 +15,33 @@ update_when:
 This file records important decisions for the AI agent.
 Read this before making or revisiting decisions, especially when the work seems to loop.
 
+## 2027-01-03: Remove The Last Internal index.json And Its Generator
+
+Decision:
+Remove the `igapyon-qiita-writer` index, the bundled miku-indexgen JARs, the
+build step that regenerated the index, and its drift check. This supersedes the
+2026-10-14 decision to retain the index.
+
+Reason:
+The index was an optional aid for choosing among articles. File names and
+content search cover that use, while one index required a generator, a Java
+step, and dedicated checks.
+
+Impact:
+No internal skill adopts an index. The policy tests and archive checker still
+reject undeclared indexes. The `igapyon-miku-indexgen` skill remains bundled.
+
+## 2027-01-03: Require GitHub Authentication For The Update Collector
+
+Decision:
+`scripts/check-bundled-updates.mjs` uses `GH_TOKEN`, `GITHUB_TOKEN`, or the `gh`
+login, and stops with a request to run `gh auth login` when none is available.
+This supersedes the anonymous-only access in the original collector plan.
+
+Reason:
+Anonymous requests are limited to 60 per hour. Repeated checks reached that
+limit and returned partial results, which stops the bundled update workflow.
+
 ## 2026-12-19: Bundle miku-rdb-select From Its Upstream Source
 
 Decision:

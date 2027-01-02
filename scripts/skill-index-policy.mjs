@@ -127,20 +127,16 @@ export function validateSkillIndexPolicy(policy, {
   return policy;
 }
 
-export function assertInternalIndexFiles(root = projectRoot, policy = readSkillIndexPolicy(root), {
-  allowMissingRetained = false,
-} = {}) {
+export function assertInternalIndexFiles(root = projectRoot, policy = readSkillIndexPolicy(root)) {
   const adopted = new Set(policy.internal.map((entry) => entry.skill));
   for (const skill of listInternalSkills(root)) {
     const indexPath = path.join(root, "skills", skill, "index.json");
-    assertIndexPresence(skill, path.dirname(indexPath), adopted.has(skill), {
-      allowMissingAdopted: allowMissingRetained,
-    });
+    assertIndexPresence(skill, path.dirname(indexPath), adopted.has(skill));
   }
   return adopted;
 }
 
-export function assertIndexPresence(skill, skillDir, adopted, { allowMissingAdopted = false } = {}) {
+export function assertIndexPresence(skill, skillDir, adopted) {
   const indexPath = path.join(skillDir, "index.json");
   let stat;
   try {
@@ -148,7 +144,7 @@ export function assertIndexPresence(skill, skillDir, adopted, { allowMissingAdop
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
-  if (!stat && adopted && !allowMissingAdopted) {
+  if (!stat && adopted) {
     throw new Error(`${skill}/index.json is adopted but missing`);
   }
   if (stat && !stat.isFile()) {

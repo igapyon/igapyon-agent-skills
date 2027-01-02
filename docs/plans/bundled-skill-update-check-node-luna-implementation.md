@@ -173,6 +173,8 @@ Gitのプロセスtimeoutは45秒、stdout/stderrは各1MiB上限。
 ### 4.3 Releaseとコミット比較の固定API照会
 
 初回HTTP providerは、現在の全取得元で使われる公開 `github.com` を対象とする。
+> 2027-01-03更新：認証を必須に変更した。以下の匿名GETとtoken不使用の記述は当初の計画である。理由は [DECISIONS.md](../../DECISIONS.md) を参照。
+
 次の匿名GETのみを組み込み `fetch` で実行する。
 
 ```text
