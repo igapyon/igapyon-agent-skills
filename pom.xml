@@ -5,7 +5,7 @@
 
   <groupId>jp.igapyon</groupId>
   <artifactId>igapyon-agent-skills</artifactId>
-  <version>1.20270102.3</version>
+  <version>1.20270102.4</version>
   <packaging>pom</packaging>
 
   <name>igapyon-agent-skills</name>
@@ -53,7 +53,7 @@
     <external.miku-toolbox-skills.ref>ecc03c3dec6019845535140d3b920ade9909d7c2</external.miku-toolbox-skills.ref>
     <external.miku-toolbox-skills.skillName>igapyon-miku-toolbox</external.miku-toolbox-skills.skillName>
     <external.miku-scm-skills.repo>https://github.com/igapyon/miku-scm-skills.git</external.miku-scm-skills.repo>
-    <external.miku-scm-skills.ref>0d0ef6455daac8f1c007f0e3944bef0633bcbeff</external.miku-scm-skills.ref>
+    <external.miku-scm-skills.ref>7eeb47782f68f0da99c1329f7cee6779c27d0515</external.miku-scm-skills.ref>
     <external.miku-scm-skills.skillName>igapyon-miku-scm</external.miku-scm-skills.skillName>
     <external.miku-jtd2md-skills.repo>https://github.com/igapyon/miku-jtd2md-skills.git</external.miku-jtd2md-skills.repo>
     <external.miku-jtd2md-skills.ref>cc2fc287763f516f3b12fd3f09540bf8b97ed261</external.miku-jtd2md-skills.ref>
@@ -62,7 +62,7 @@
     <external.miku-daybook-skills.ref>8b7c76e7d74b8a7bab27993584ce52e2f1c47254</external.miku-daybook-skills.ref>
     <external.miku-daybook-skills.skillName>igapyon-miku-daybook</external.miku-daybook-skills.skillName>
     <external.miku-bpmn-skills.repo>https://github.com/igapyon/miku-bpmn-skills.git</external.miku-bpmn-skills.repo>
-    <external.miku-bpmn-skills.ref>8c3ab9b5820eefe5aed97dae27aa0789e84e16d2</external.miku-bpmn-skills.ref>
+    <external.miku-bpmn-skills.ref>b8f76167d99d41e7bf020f8ef35f3478c0a3e3a0</external.miku-bpmn-skills.ref>
     <external.miku-bpmn-skills.skillName>igapyon-miku-bpmn</external.miku-bpmn-skills.skillName>
     <external.miku-review-skills.repo>https://github.com/igapyon/miku-review-skills.git</external.miku-review-skills.repo>
     <external.miku-review-skills.ref>ae238c403b72b86de9803b5614d74a841facd354</external.miku-review-skills.ref>
