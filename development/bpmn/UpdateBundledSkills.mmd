@@ -1,0 +1,131 @@
+%% Generated from BPMN
+%% miku:anchor UpdateBundledSkills
+flowchart TD
+%% miku:anchor Start
+    n0(("Start"))
+%% miku:anchor CheckUpdates
+    n1["CheckUpdates"]
+%% miku:anchor CheckUpdatesRoute
+    n2{"CheckUpdatesRoute"}
+%% miku:anchor ImportUpdates
+    n3["ImportUpdates"]
+%% miku:anchor ImportUpdatesRoute
+    n4{"ImportUpdatesRoute"}
+%% miku:anchor VersionIncrement
+    n5[["VersionIncrement"]]
+%% miku:anchor WorkCommit
+    n6[["WorkCommit"]]
+%% miku:anchor SyncPush
+    n7[["SyncPush"]]
+%% miku:anchor SyncPull
+    n8[["SyncPull"]]
+%% miku:anchor VerifyBundle
+    n9["VerifyBundle"]
+%% miku:anchor VerifyBundleRoute
+    n10{"VerifyBundleRoute"}
+%% miku:anchor VerifyCommit
+    n11["VerifyCommit"]
+%% miku:anchor VerifyCommitRoute
+    n12{"VerifyCommitRoute"}
+%% miku:anchor VerifyDraft
+    n13["VerifyDraft"]
+%% miku:anchor VerifyDraftRoute
+    n14{"VerifyDraftRoute"}
+%% miku:anchor ReadyForReview
+    n15["ReadyForReview"]
+%% miku:anchor ReadyForReviewRoute
+    n16{"ReadyForReviewRoute"}
+%% miku:anchor Merge
+    n17["Merge"]
+%% miku:anchor MergeRoute
+    n18{"MergeRoute"}
+%% miku:anchor VerifyMerge
+    n19["VerifyMerge"]
+%% miku:anchor VerifyMergeRoute
+    n20{"VerifyMergeRoute"}
+%% miku:anchor Tag
+    n21["Tag"]
+%% miku:anchor TagRoute
+    n22{"TagRoute"}
+%% miku:anchor VerifyTag
+    n23["VerifyTag"]
+%% miku:anchor VerifyTagRoute
+    n24{"VerifyTagRoute"}
+%% miku:anchor Report
+    n25["Report"]
+%% miku:anchor Done
+    n26(("Done"))
+%% miku:anchor Stopped
+    n27(("Stopped"))
+%% miku:anchor Flow1
+    n1 --> n2
+%% miku:anchor Flow2
+    n2 -->|"continue"| n3
+%% miku:anchor Flow3
+    n2 -->|"stop"| n27
+%% miku:anchor Flow4
+    n3 --> n4
+%% miku:anchor Flow5
+    n4 -->|"continue"| n5
+%% miku:anchor Flow6
+    n4 -->|"stop"| n27
+%% miku:anchor Flow7
+    n9 --> n10
+%% miku:anchor Flow8
+    n10 -->|"continue"| n6
+%% miku:anchor Flow9
+    n10 -->|"stop"| n27
+%% miku:anchor Flow10
+    n11 --> n12
+%% miku:anchor Flow11
+    n12 -->|"continue"| n7
+%% miku:anchor Flow12
+    n12 -->|"stop"| n27
+%% miku:anchor Flow13
+    n13 --> n14
+%% miku:anchor Flow14
+    n14 -->|"continue"| n15
+%% miku:anchor Flow15
+    n14 -->|"stop"| n27
+%% miku:anchor Flow16
+    n15 --> n16
+%% miku:anchor Flow17
+    n16 -->|"continue"| n17
+%% miku:anchor Flow18
+    n16 -->|"stop"| n27
+%% miku:anchor Flow19
+    n17 --> n18
+%% miku:anchor Flow20
+    n18 -->|"continue"| n19
+%% miku:anchor Flow21
+    n18 -->|"stop"| n27
+%% miku:anchor Flow22
+    n19 --> n20
+%% miku:anchor Flow23
+    n20 -->|"continue"| n21
+%% miku:anchor Flow24
+    n20 -->|"stop"| n27
+%% miku:anchor Flow25
+    n21 --> n22
+%% miku:anchor Flow26
+    n22 -->|"continue"| n23
+%% miku:anchor Flow27
+    n22 -->|"stop"| n27
+%% miku:anchor Flow28
+    n23 --> n24
+%% miku:anchor Flow29
+    n24 -->|"continue"| n8
+%% miku:anchor Flow30
+    n24 -->|"stop"| n27
+%% miku:anchor Flow31
+    n0 --> n1
+%% miku:anchor Flow32
+    n5 --> n9
+%% miku:anchor Flow33
+    n6 --> n11
+%% miku:anchor Flow34
+    n7 --> n13
+%% miku:anchor Flow35
+    n8 --> n25
+%% miku:anchor Flow36
+    n25 --> n26

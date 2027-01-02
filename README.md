@@ -424,7 +424,7 @@ activities, show its evidence, then run a parent Process and record its human
 handoffs and result. Or use it to prepare an improvement request from a problem
 you encountered while using an Agent Skill or app.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-bpmn-skills/blob/8c3ab9b5820eefe5aed97dae27aa0789e84e16d2/skills/igapyon-miku-bpmn/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-bpmn-skills/blob/b8f76167d99d41e7bf020f8ef35f3478c0a3e3a0/skills/igapyon-miku-bpmn/SKILL.md).
 
 ### igapyon-miku-ai-assistant-builder
 
@@ -706,7 +706,7 @@ and prepare the corresponding PR draft.
 
 The `miku-scm draft recommit push` workflow is also part of this skill.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-scm-skills/blob/0d0ef6455daac8f1c007f0e3944bef0633bcbeff/skills/igapyon-miku-scm/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-scm-skills/blob/7eeb47782f68f0da99c1329f7cee6779c27d0515/skills/igapyon-miku-scm/SKILL.md).
 
 ### igapyon-miku-score
 

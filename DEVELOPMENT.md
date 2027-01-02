@@ -439,7 +439,7 @@ release archive には、この repo の `skills/` に加えて、外部管理�
 - `miku-jtd2md-skills` `v0.7.1`: `skills/igapyon-miku-jtd2md/`
 - `miku-daybook-skills` `v0.10.6`: `skills/igapyon-miku-daybook/`
 - `miku-bpmn-skills` `v0.8.6`: `skills/igapyon-miku-bpmn/`
-- `miku-scm-skills` `v1.0.1`: `skills/igapyon-miku-scm/`
+- `miku-scm-skills` `v1.0.2`: `skills/igapyon-miku-scm/`
 - `miku-review-skills` `v0.1.1`: `skills/igapyon-miku-review/`
 - `miku-skill-optimizer-skills` `v0.3.0`: `skills/igapyon-miku-skill-optimizer/`
 - `miku-rdb-select-skills` `v0.4.6`: `skills/igapyon-miku-rdb-select/`
@@ -475,6 +475,42 @@ archive検査では、内部12 skillの配布ファイル集合と内容をsourc
 この手順では、依頼時に確認した最新コミットを固定して取り込みます。
 親リポジトリのバージョン更新、commit、push、tag、Release 公開、ローカル skill 配備は、
 それぞれの利用者指示と対応する運用ルールに従います。
+
+## 同梱 Agent Skills 更新からタグ付けまでの BPMN
+
+更新の取り込みからタグ付け後の sync pull まで進める場合は、
+[UpdateBundledSkills](development/bpmn/UpdateBundledSkills.md) を起動します。
+通常の同梱更新だけの依頼には、上の取り込み手順を使います。
+
+miku-bpmn CLI と、`VersionIncrement`、`WorkCommit`、`SyncPush`、
+`SyncPull` の split-v1 定義を備えた miku-scm skill が必要です。
+使用する両 skill の出所と版を確認します。インストール済みの定義が
+揃っていない場合は、対応する確認済みの miku-scm-skills checkout 内の
+`skills/igapyon-miku-scm` を指定できます。
+
+以下をリポジトリのルートから実行します。`BPMN_CLI` は確認済みの
+`miku-bpmn.mjs`、`SCM_SKILL` は確認済みの miku-scm skill の絶対パスです。
+`INPUTS` には絶対パスの `repo` と依頼の原文 `request` を渡します。
+版数はこのリポジトリの規約に従います。
+
+```sh
+stage=$(mktemp -d) || exit 1
+cp "$BPMN_CLI" "$stage/miku-bpmn.mjs" || exit 1
+cp development/bpmn/UpdateBundledSkills.{bpmn,md} "$stage/" || exit 1
+cp -R "$SCM_SKILL" "$stage/scm" || exit 1
+node "$stage/miku-bpmn.mjs" split-run start "$stage/UpdateBundledSkills.bpmn" \
+  --definition-root "$stage" --work-dir "$PWD" --run-dir "$stage/run" \
+  --inputs "$INPUTS"
+```
+
+呼び出された SCM の工程では、コピーした skill の runner と手順書を使います。
+PR を Ready for review にする操作、マージ、タグ付けは User Task で人の
+報告を待ちます。表示する PR URL、マージコミット、タグは同じ run の検証結果から取得します。
+
+中断時は一時ディレクトリと run ID を保持します。同じ CLI の
+`split-run next RUN_ID --run-dir "$stage/run"` で現在の工程を取得し、
+返された response ID で応答します。操作結果が不明な場合は、記録と
+実際の状態を照合してから進めます。
 
 ## 厳選 text bundle
 

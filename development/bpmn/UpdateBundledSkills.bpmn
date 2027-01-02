@@ -1,0 +1,72 @@
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" targetNamespace="urn:igapyon-agent-skills:updates">
+  <bpmn:import namespace="urn:miku-scm:version-increment" location="scm/references/bpmn/VersionIncrement.bpmn" importType="http://www.omg.org/spec/BPMN/20100524/MODEL"/>
+  <bpmn:import namespace="urn:miku-scm:WorkCommit" location="scm/references/bpmn/WorkCommit.bpmn" importType="http://www.omg.org/spec/BPMN/20100524/MODEL"/>
+  <bpmn:import namespace="urn:miku-scm:sync-push" location="scm/references/bpmn/SyncPush.bpmn" importType="http://www.omg.org/spec/BPMN/20100524/MODEL"/>
+  <bpmn:import namespace="urn:miku-scm:SyncPull" location="scm/references/bpmn/SyncPull.bpmn" importType="http://www.omg.org/spec/BPMN/20100524/MODEL"/>
+  <bpmn:process id="UpdateBundledSkills" name="Update bundled Agent Skills">
+    <bpmn:startEvent id="Start" name="Start"/>
+    <bpmn:task id="CheckUpdates" name="CheckUpdates"/>
+    <bpmn:exclusiveGateway id="CheckUpdatesRoute" name="CheckUpdatesRoute"/>
+    <bpmn:task id="ImportUpdates" name="ImportUpdates"/>
+    <bpmn:exclusiveGateway id="ImportUpdatesRoute" name="ImportUpdatesRoute"/>
+    <bpmn:callActivity id="VersionIncrement" name="VersionIncrement" calledElement="VersionIncrement"/>
+    <bpmn:callActivity id="WorkCommit" name="WorkCommit" calledElement="WorkCommit"/>
+    <bpmn:callActivity id="SyncPush" name="SyncPush" calledElement="SyncPush"/>
+    <bpmn:callActivity id="SyncPull" name="SyncPull" calledElement="SyncPull"/>
+    <bpmn:task id="VerifyBundle" name="VerifyBundle"/>
+    <bpmn:exclusiveGateway id="VerifyBundleRoute" name="VerifyBundleRoute"/>
+    <bpmn:task id="VerifyCommit" name="VerifyCommit"/>
+    <bpmn:exclusiveGateway id="VerifyCommitRoute" name="VerifyCommitRoute"/>
+    <bpmn:task id="VerifyDraft" name="VerifyDraft"/>
+    <bpmn:exclusiveGateway id="VerifyDraftRoute" name="VerifyDraftRoute"/>
+    <bpmn:userTask id="ReadyForReview" name="ReadyForReview"/>
+    <bpmn:exclusiveGateway id="ReadyForReviewRoute" name="ReadyForReviewRoute"/>
+    <bpmn:userTask id="Merge" name="Merge"/>
+    <bpmn:exclusiveGateway id="MergeRoute" name="MergeRoute"/>
+    <bpmn:task id="VerifyMerge" name="VerifyMerge"/>
+    <bpmn:exclusiveGateway id="VerifyMergeRoute" name="VerifyMergeRoute"/>
+    <bpmn:userTask id="Tag" name="Tag"/>
+    <bpmn:exclusiveGateway id="TagRoute" name="TagRoute"/>
+    <bpmn:task id="VerifyTag" name="VerifyTag"/>
+    <bpmn:exclusiveGateway id="VerifyTagRoute" name="VerifyTagRoute"/>
+    <bpmn:task id="Report" name="Report"/>
+    <bpmn:endEvent id="Done" name="Done"/>
+    <bpmn:endEvent id="Stopped" name="Stopped"/>
+    <bpmn:sequenceFlow id="Flow1" sourceRef="CheckUpdates" targetRef="CheckUpdatesRoute"/>
+    <bpmn:sequenceFlow id="Flow2" sourceRef="CheckUpdatesRoute" targetRef="ImportUpdates" name="continue"><bpmn:conditionExpression>CheckUpdates.route == "continue"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow3" sourceRef="CheckUpdatesRoute" targetRef="Stopped" name="stop"><bpmn:conditionExpression>CheckUpdates.route == "stop"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow4" sourceRef="ImportUpdates" targetRef="ImportUpdatesRoute"/>
+    <bpmn:sequenceFlow id="Flow5" sourceRef="ImportUpdatesRoute" targetRef="VersionIncrement" name="continue"><bpmn:conditionExpression>ImportUpdates.route == "continue"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow6" sourceRef="ImportUpdatesRoute" targetRef="Stopped" name="stop"><bpmn:conditionExpression>ImportUpdates.route == "stop"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow7" sourceRef="VerifyBundle" targetRef="VerifyBundleRoute"/>
+    <bpmn:sequenceFlow id="Flow8" sourceRef="VerifyBundleRoute" targetRef="WorkCommit" name="continue"><bpmn:conditionExpression>VerifyBundle.route == "continue"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow9" sourceRef="VerifyBundleRoute" targetRef="Stopped" name="stop"><bpmn:conditionExpression>VerifyBundle.route == "stop"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow10" sourceRef="VerifyCommit" targetRef="VerifyCommitRoute"/>
+    <bpmn:sequenceFlow id="Flow11" sourceRef="VerifyCommitRoute" targetRef="SyncPush" name="continue"><bpmn:conditionExpression>VerifyCommit.route == "continue"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow12" sourceRef="VerifyCommitRoute" targetRef="Stopped" name="stop"><bpmn:conditionExpression>VerifyCommit.route == "stop"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow13" sourceRef="VerifyDraft" targetRef="VerifyDraftRoute"/>
+    <bpmn:sequenceFlow id="Flow14" sourceRef="VerifyDraftRoute" targetRef="ReadyForReview" name="continue"><bpmn:conditionExpression>VerifyDraft.route == "continue"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow15" sourceRef="VerifyDraftRoute" targetRef="Stopped" name="stop"><bpmn:conditionExpression>VerifyDraft.route == "stop"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow16" sourceRef="ReadyForReview" targetRef="ReadyForReviewRoute"/>
+    <bpmn:sequenceFlow id="Flow17" sourceRef="ReadyForReviewRoute" targetRef="Merge" name="continue"><bpmn:conditionExpression>ReadyForReview.route == "continue"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow18" sourceRef="ReadyForReviewRoute" targetRef="Stopped" name="stop"><bpmn:conditionExpression>ReadyForReview.route == "stop"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow19" sourceRef="Merge" targetRef="MergeRoute"/>
+    <bpmn:sequenceFlow id="Flow20" sourceRef="MergeRoute" targetRef="VerifyMerge" name="continue"><bpmn:conditionExpression>Merge.route == "continue"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow21" sourceRef="MergeRoute" targetRef="Stopped" name="stop"><bpmn:conditionExpression>Merge.route == "stop"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow22" sourceRef="VerifyMerge" targetRef="VerifyMergeRoute"/>
+    <bpmn:sequenceFlow id="Flow23" sourceRef="VerifyMergeRoute" targetRef="Tag" name="continue"><bpmn:conditionExpression>VerifyMerge.route == "continue"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow24" sourceRef="VerifyMergeRoute" targetRef="Stopped" name="stop"><bpmn:conditionExpression>VerifyMerge.route == "stop"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow25" sourceRef="Tag" targetRef="TagRoute"/>
+    <bpmn:sequenceFlow id="Flow26" sourceRef="TagRoute" targetRef="VerifyTag" name="continue"><bpmn:conditionExpression>Tag.route == "continue"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow27" sourceRef="TagRoute" targetRef="Stopped" name="stop"><bpmn:conditionExpression>Tag.route == "stop"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow28" sourceRef="VerifyTag" targetRef="VerifyTagRoute"/>
+    <bpmn:sequenceFlow id="Flow29" sourceRef="VerifyTagRoute" targetRef="SyncPull" name="continue"><bpmn:conditionExpression>VerifyTag.route == "continue"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow30" sourceRef="VerifyTagRoute" targetRef="Stopped" name="stop"><bpmn:conditionExpression>VerifyTag.route == "stop"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow31" sourceRef="Start" targetRef="CheckUpdates"/>
+    <bpmn:sequenceFlow id="Flow32" sourceRef="VersionIncrement" targetRef="VerifyBundle"/>
+    <bpmn:sequenceFlow id="Flow33" sourceRef="WorkCommit" targetRef="VerifyCommit"/>
+    <bpmn:sequenceFlow id="Flow34" sourceRef="SyncPush" targetRef="VerifyDraft"/>
+    <bpmn:sequenceFlow id="Flow35" sourceRef="SyncPull" targetRef="Report"/>
+    <bpmn:sequenceFlow id="Flow36" sourceRef="Report" targetRef="Done"/>
+  </bpmn:process>
+</bpmn:definitions>
