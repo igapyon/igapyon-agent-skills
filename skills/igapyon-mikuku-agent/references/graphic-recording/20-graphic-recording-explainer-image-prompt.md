@@ -5,7 +5,7 @@
 
 作成した画像生成AI用プロンプトは、指定された出力パスへ Markdown ファイルとして保存してください。
 
-共通の描画品質と変更手順は [../style-contract.md](../style-contract.md) の
+共通の描画品質と変更手順は [style-contract.md](style-contract.md) の
 `mikuku-graphic-recording-v1` を正本とします。この記事固有の構図は変えてよいですが、
 共通スタイルを別の雰囲気へ黙って置き換えないでください。
 

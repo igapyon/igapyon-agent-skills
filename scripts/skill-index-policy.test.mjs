@@ -15,7 +15,8 @@ import {
 test("declared internal index policy matches all current external pins", () => {
   const policy = readSkillIndexPolicy(projectRoot);
   assert.equal(policy.schemaVersion, 1);
-  assert.deepEqual(policy.internal.map((entry) => entry.skill), ["igapyon-qiita-writer"]);
+  assert.deepEqual(policy.internal, []);
+  assert.equal(assertInternalIndexFiles(projectRoot, policy).size, 0);
   assert.equal(policy.external.length, readExternalSkillPins(projectRoot).length);
 });
 
@@ -40,14 +41,15 @@ test("undeclared internal root indexes are rejected", () => {
   }
 });
 
-test("adopted internal indexes must exist after generation", () => {
+test("adopted internal indexes must exist", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "skill-index-policy-"));
   try {
     fs.mkdirSync(path.join(root, "skills", "sample-skill"), { recursive: true });
     fs.writeFileSync(path.join(root, "skills", "sample-skill", "SKILL.md"), "---\nname: sample-skill\n---\n");
     const policy = { internal: [{ skill: "sample-skill" }] };
     assert.throws(() => assertInternalIndexFiles(root, policy), /is adopted but missing/);
-    assert.deepEqual([...assertInternalIndexFiles(root, policy, { allowMissingRetained: true })], ["sample-skill"]);
+    fs.writeFileSync(path.join(root, "skills", "sample-skill", "index.json"), "{}");
+    assert.deepEqual([...assertInternalIndexFiles(root, policy)], ["sample-skill"]);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

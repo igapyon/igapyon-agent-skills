@@ -40,9 +40,9 @@ Java 8を最低実行環境とし、Java 8と最新LTSで実行確認する方�
 最初は以下を読み、各作業で必要になった資料を追加で読む。
 
 1. [今回のレビュー記録](2026-10-22-skill-review.md)
-2. [スキル本体](../../SKILL.md)
-3. [アーキテクチャと参照資料の扱い](../../references/architecture-rules.md)
-4. [保守資料の入口](README.md)
+2. [スキル本体](../../../skills/igapyon-miku-soft-developer/SKILL.md)
+3. [アーキテクチャと参照資料の扱い](../../../skills/igapyon-miku-soft-developer/references/architecture-rules.md)
+4. [保守資料の入口](../../../skills/igapyon-miku-soft-developer/docs/maintenance/README.md)
 5. [既存の決定事項と保留事項](2026-07-31-reference-actions-audit/decision-and-roadmap.md)
 
 リポジトリ側の `DEVELOPMENT.md`、適用される `AGENTS.md` も確認する。

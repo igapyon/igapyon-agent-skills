@@ -1,0 +1,35 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches:
+      - devel
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Check skill index policy and reference routes
+        run: npm run test:skill-index-policy
+
+      - name: Check release archive timestamp logic
+        run: npm run test:release-archive-timestamp
+
+      - name: Check version alignment rules
+        run: npm run test:version-alignment
+
+      - name: Check bundled update collector
+        run: npm run test:bundled-updates

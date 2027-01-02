@@ -9,7 +9,7 @@
 - [x] POMのpin/staging引数、index方針、root/配布README、DEVELOPMENTのカタログを更新。
 - [x] repository/Mikuku versionを `1.20261128.2` / `20261128b` に整合（miku-scm候補検証・`mvn validate` 成功）。
 - [x] `mvn package` で `target/igapyon-agent-skills-1.20261128.2.zip` を生成。Release archive checker、skill-index-policy 77/77、version-alignment 5/5、`mvn validate`、`git diff --check` が成功。
-- [ ] commit、push、tag、GitHub Release公開、ローカルSkill配備は未実施。
+- [x] commit、push、tag `v20261128b` まで実施済み（2027-01-03にtagの存在を確認）。
 
 ### miku-scm外部同梱をv0.9.3 HEADへ更新（2026-11-27・配布ZIP生成・検査済み）
 
@@ -19,7 +19,7 @@
 - [x] root/Mikuku版を `1.20261127.1` / `20261127a` に整合。
 - [x] `mvn package` で `target/igapyon-agent-skills-1.20261127.1.zip` を生成。ZIP検査はinternal=12、external=15、total=27で成功。
 - [x] 配布stagingと固定SHAのmiku-scm sourceを照合し、lockへ新SHAが記録されることを確認。`git diff --check` 成功。
-- [ ] commit、push、tag、GitHub Release公開、ローカルSkill配備は未実施。
+- [x] commit、push、tag `v20261127a` まで実施済み（2027-01-03にtagの存在を確認）。
 
 同じ更新確認で候補になったmiku-daybookは今回の依頼範囲外で、現行pinのままです。確認結果は `workplace/bundled-updates/runs/2026-11-26T23-31-45.845Z-1b15451d-4bd6-4da7-b50d-c8a2814a05ef/` にあります。
 
@@ -93,7 +93,7 @@ FIX-00〜07、具体的な状態・検証規則、fake/local Gitの回帰ケー�
 
 自己レビュー5件への修正は完了。CLI全体は初回計画のBUC-02〜08（pair cache、運用接続、広いfixture、実repo smoke・計測等）が未完了。
 
-FIX-00〜07の修正はPR #444へ取り込み済み。BUC-02〜08と実repo照会は引き続き未完了。
+FIX-00〜07の修正はPR #444へ取り込み済み。その後、実repo照会は同梱更新の通常手順で使用している（最新の完了結果は2027-01-02、20件）。匿名APIの回数制限（http-403）で結果がpartialになる問題は、2027-01-03に `gh` 認証を必須として対策した。BUC-02〜08のうち、pair cache、広いfixture、計測は未完了。
 
 ### daybook：URL受領と会話・操作過程のactivity逐次記録（2026-11-11・source実装・形式参照検証済み）
 
@@ -2658,7 +2658,7 @@ prompt test が成功しても実動作が保証されたとは扱わず、肥�
   - Release workflowに、Node 24で作成して最終名にstageしたZIPをNode 22で検査するstepと、正常・名前変更・破損ZIPを直接検証する共通scriptを追加した。
   - Node v26.12.0、OpenJDK 17.0.21、Maven 3.10.0で作業。ローカルのNode 22/24実行は必須にせず、GitHub Actionsを正式な確認先とする。Actions、Java 8 runtimeは未実行。
   - 検証：routing suite 16/16、skill policy/archive suite 78/78、skill-creator quick_validate成功、git diff --check成功。
-  - D-NODEを反映し、最終artifact smokeをworkflowへ実装した。正式な確認先はNode 22/24のGitHub ActionsとRelease smokeであり、今回Actionsを起動していないため実結果は未確認。ローカルのNode 22/24実行は必須にしない。D-PATH、公開checksum・asset名、ローカル配備同期、独立モデル評価、GitHub操作は保留。詳細はskills/igapyon-miku-soft-developer/docs/maintenance/2026-10-22-luna-execution-record.md。
+  - D-NODEを反映し、最終artifact smokeをworkflowへ実装した。正式な確認先はNode 22/24のGitHub ActionsとRelease smokeであり、今回Actionsを起動していないため実結果は未確認。ローカルのNode 22/24実行は必須にしない。D-PATH、公開checksum・asset名、ローカル配備同期、独立モデル評価、GitHub操作は保留。詳細はdocs/maintenance/miku-soft-developer/2026-10-22-luna-execution-record.md。
 - [x] Node.js 20 EOL後のスターター互換性方針を更新する
   - 最低対応版はNode.jsが保守中のLTSのうち製品が対応を約束する最古のラインとし、CIではその最低版と最新LTSを検証する。中間の保守中LTSは可能な範囲で含める
   - 2026-10-22時点のNode CLI / Agent Skillsスターターは `engines.node: ">=22"`、CI `[22, 24]`、Release build 24。Web starterはNodeをbuild-tool requirementとして扱い、現行検証host 24に合わせる

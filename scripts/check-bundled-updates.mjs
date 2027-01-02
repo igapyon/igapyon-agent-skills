@@ -6,7 +6,7 @@ import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { captureInputs, compareInputHashes } from "./bundled-updates/config.mjs";
-import { requestJson, validateCompare, validateRelease } from "./bundled-updates/github.mjs";
+import { requestJson, resolveGithubToken, validateCompare, validateRelease } from "./bundled-updates/github.mjs";
 import { isExcludedSourcePath } from "./release-archive-files.mjs";
 
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -168,18 +168,22 @@ function outputShape(runDir, startedAt, results, inputInfo, errors = []) {
 async function saveRun(runDir, output, format, stdout) {
   const resultPath = path.join(runDir, "result.json"), summaryPath = path.join(runDir, "summary.md");
   await fs.writeFile(resultPath, JSON.stringify(output, null, 2) + "\n");
-  const summary = [`External Skills: ${output.counts.total} / same ${output.counts.same} / updates ${output.counts.changed} / incomplete ${output.counts.incomplete}`, `Input changed: ${output.inputChanged}${output.errors.length ? ` (${output.errors.map((e) => e.message).join("; ")})` : ""}`, "Pin updates and packaging were not applied.", ...output.entries.filter((item) => item.pinStatus !== "same" || item.evidenceStatus !== "complete").map((item) => `- ${item.skill}: ${item.currentPin.slice(0, 12)} → ${(item.observedHead ?? "unknown").slice(0, 12)} / ${item.skillChange} / ${item.evidenceStatus}`), `Result: ${resultPath}`].join("\n") + "\n";
+  const summary = [`External Skills: ${output.counts.total} / same ${output.counts.same} / updates ${output.counts.changed} / incomplete ${output.counts.incomplete}`, `Input changed: ${output.inputChanged}${output.errors.length ? ` (${output.errors.map((e) => e.message).join("; ")})` : ""}`, "Pin updates and packaging were not applied.", ...output.entries.filter((item) => item.pinStatus !== "same" || item.evidenceStatus !== "complete").map((item) => `- ${item.skill}: ${item.currentPin.slice(0, 12)} → ${(item.observedHead ?? "unknown").slice(0, 12)} / ${item.skillChange} / ${item.evidenceStatus}`), ...(output.entries.some((item) => item.errors.some((error) => ["http-401", "http-403"].includes(error.code))) ? ["GitHub rejected a request. Check `gh auth status` and the rate limit, then retry."] : []), `Result: ${resultPath}`].join("\n") + "\n";
   await fs.writeFile(summaryPath, summary);
   stdout(format === "json" ? JSON.stringify({ runId: output.runId, completion: output.completion, inputChanged: output.inputChanged, counts: output.counts, resultPath, summaryPath }) + "\n" : summary);
   return output.completion === "complete" ? 0 : 2;
 }
 
 export async function collectBundledUpdates({ repo, jobs = 3, format = "human", stdout = (text) => process.stdout.write(text), deps = {} }) {
-  const dependencies = { exec: deps.exec ?? execFile, requestJson: deps.requestJson ?? ((url) => requestJson(url, { fetchImpl: deps.fetchImpl ?? fetch })), now: deps.now ?? (() => new Date()) };
+  const dependencies = { exec: deps.exec ?? execFile, requestJson: deps.requestJson, now: deps.now ?? (() => new Date()) };
   const root = await fs.realpath(repo);
   const gitRoot = (await dependencies.exec("git", ["rev-parse", "--show-toplevel"], { cwd: root })).toString("utf8").trim();
   if (await fs.realpath(gitRoot) !== root) throw new Error("--repo must be the Git root");
   const captured = await captureInputs(root);
+  if (!dependencies.requestJson) {
+    const token = await resolveGithubToken({ exec: dependencies.exec, cwd: root, env: deps.env });
+    dependencies.requestJson = (url) => requestJson(url, { token, fetchImpl: deps.fetchImpl ?? fetch });
+  }
   const stamp = runId(), runDir = path.join(root, "workplace", "bundled-updates", "runs", stamp);
   await fs.mkdir(runDir, { recursive: true });
   const branch = (await dependencies.exec("git", ["branch", "--show-current"], { cwd: root })).toString("utf8").trim();

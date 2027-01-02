@@ -4,7 +4,7 @@
 
 作成した整理テキストは、指定された出力パスへ Markdown ファイルとして保存してください。
 
-共通の描画品質は [../style-contract.md](../style-contract.md) の
+共通の描画品質は [style-contract.md](style-contract.md) の
 `mikuku-graphic-recording-v1` に従います。このプロンプトでは、記事固有の意味と
 構図を決め、共通スタイルを別のデザインへ置き換えないでください。
 

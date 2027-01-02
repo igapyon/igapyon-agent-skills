@@ -24,7 +24,7 @@ sources:
     checked: 2026-07-31
   - type: local-file
     role: supporting
-    path: docs/maintenance/2026-07-31-reference-actions-audit/implementation-backlog.md
+    path: docs/maintenance/miku-soft-developer/2026-07-31-reference-actions-audit/implementation-backlog.md
     checked: 2026-07-31
 ---
 

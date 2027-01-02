@@ -155,7 +155,7 @@ maintenance as its default adoption path. Apply it in the same change only
 when it is adjacent to the requested scope, has known consumers and focused
 verification, and does not alter an unrelated compatibility contract.
 
-Use the [maintenance adoption workflow](../adoption-workflow.md) to record
+Use the [maintenance adoption workflow](../../../../skills/igapyon-miku-soft-developer/docs/maintenance/adoption-workflow.md) to record
 applied, deferred, exceptional, and skipped items. Urgent, minimal, and
 explicitly narrow maintenance may skip the additional uplift pass. Public
 artifact renaming, checksum migration, minimum-runtime changes, and shared

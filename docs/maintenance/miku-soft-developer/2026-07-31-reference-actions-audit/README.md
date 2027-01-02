@@ -35,7 +35,7 @@ on 2026-10-22. Other policy approvals and serial sibling-repository pilots
 remain pending.
 
 Approved findings are intended to move into repositories gradually through
-the [routine maintenance adoption workflow](../adoption-workflow.md). An
+the [routine maintenance adoption workflow](../../../../skills/igapyon-miku-soft-developer/docs/maintenance/adoption-workflow.md). An
 urgent or explicitly narrow maintenance request may skip that additional
 uplift pass without skipping verification of the requested change.
 

@@ -14,7 +14,7 @@ An index may be retained when an actual program consumes its schema, a constrain
 
 Several reference files, a historic convention, or a build check that only exists to require the index are not sufficient reasons by themselves. A skill without an adopted index must still be buildable, distributable, and usable.
 
-When evidence is insufficient during migration, record the decision as pending and the next evaluation in the maintenance inventory. Temporary retention keeps the existing artifact validated; it does not establish a selection benefit. The Qiita writer now retains its index for optional cross-topic article discovery based on the representative comparison recorded in the maintenance inventory.
+When evidence is insufficient during migration, record the decision as pending and the next evaluation in the maintenance inventory. Temporary retention keeps the existing artifact validated; it does not establish a selection benefit. No internal skill currently adopts an index. The Qiita writer index, the last one, was removed on 2027-01-03.
 
 ## Product output is a separate decision
 
@@ -22,6 +22,6 @@ This policy does not remove a product feature that generates `index.json` or `in
 
 ## Build and review behavior
 
-The root build generates and checks only indexes declared as adopted in [`../../config/skill-index-policy.json`](../../config/skill-index-policy.json). Undeclared skill-root indexes are rejected so a removed inventory cannot quietly return. Indexes in legacy external skill pins remain until their source and pinned revision are migrated.
+The root build does not generate indexes. The policy tests and the release archive checker accept only indexes declared as adopted in [`../../config/skill-index-policy.json`](../../config/skill-index-policy.json). Undeclared skill-root indexes are rejected so a removed inventory cannot quietly return. Indexes in legacy external skill pins remain until their source and pinned revision are migrated.
 
 Reviewers check reachability from `SKILL.md` and usefulness of an adopted index. Missing `index.json` is not a defect when the skill has not adopted one. A declared index that is missing, stale, malformed, or points outside its skill remains a defect.

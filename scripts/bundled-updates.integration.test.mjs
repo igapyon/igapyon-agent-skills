@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { checkEntry, collectBundledUpdates } from "./check-bundled-updates.mjs";
-import { requestJson, validateCompare, validateRelease } from "./bundled-updates/github.mjs";
+import { requestJson, resolveGithubToken, validateCompare, validateRelease } from "./bundled-updates/github.mjs";
 import { captureInputs } from "./bundled-updates/config.mjs";
 
 const shaA = "a".repeat(40), shaB = "b".repeat(40);
@@ -41,8 +42,13 @@ test("metadata validators enforce repository identity and accept nullable releas
   assert.throws(() => validateCompare({ ...compare, base_commit: { sha: shaB } }, "acme", "tool", shaA, shaB), /invalid-compare-response/);
 });
 
-test("collector preserves changed pin and records failures after HEAD is known", async () => {
-  const root = path.resolve(new URL("..", import.meta.url).pathname);
+test("collector preserves changed pin and records failures after HEAD is known", async (context) => {
+  const source = fileURLToPath(new URL("..", import.meta.url));
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "bundled-update-collector-")));
+  context.after(() => fs.rm(root, { recursive: true, force: true }));
+  await fs.mkdir(path.join(root, "config"));
+  for (const name of ["pom.xml", "config/skill-index-policy.json"]) await fs.copyFile(path.join(source, name), path.join(root, name));
+  await fs.symlink(path.join(source, "skills"), path.join(root, "skills"), "dir");
   const snapshot = await captureInputs(root), entry = snapshot.entries[0];
   const outputChunks = [];
   const deps = {
@@ -178,4 +184,32 @@ test("complete ahead comparison is complete evidence for a changed external skil
     assert.equal(result.history.complete, true);
     assert.equal(result.evidenceStatus, "complete");
   } finally { await fs.rm(temp, { recursive: true, force: true }); }
+});
+
+test("token resolution prefers the environment, then gh, and otherwise asks for login", async () => {
+  const noExec = async () => { throw new Error("must not run"); };
+  assert.equal(await resolveGithubToken({ exec: noExec, env: { GH_TOKEN: "env-token" } }), "env-token");
+  assert.equal(await resolveGithubToken({ exec: noExec, env: { GITHUB_TOKEN: "actions-token" } }), "actions-token");
+  assert.equal(await resolveGithubToken({ exec: async () => Buffer.from("gh-token\n"), env: {} }), "gh-token");
+  await assert.rejects(resolveGithubToken({ exec: async () => { throw new Error("not logged in"); }, env: {} }), /gh auth login/);
+});
+
+test("the token is sent only to the GitHub API", async () => {
+  const seen = [];
+  const fetchImpl = async (url, options) => { seen.push(options.headers.authorization); return fakeResponse(["{}"]).response; };
+  await requestJson("https://api.github.com/repos/acme/tool", { token: "secret", fetchImpl });
+  await requestJson("https://example.test/", { token: "secret", fetchImpl });
+  assert.deepEqual(seen, ["Bearer secret", undefined]);
+});
+
+test("missing authentication stops the collector before it creates a run", async (context) => {
+  const source = fileURLToPath(new URL("..", import.meta.url));
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "bundled-update-auth-")));
+  context.after(() => fs.rm(root, { recursive: true, force: true }));
+  await fs.mkdir(path.join(root, "config"));
+  for (const name of ["pom.xml", "config/skill-index-policy.json"]) await fs.copyFile(path.join(source, name), path.join(root, name));
+  await fs.symlink(path.join(source, "skills"), path.join(root, "skills"), "dir");
+  const exec = async (command) => { if (command === "git") return Buffer.from(root); throw new Error("not logged in"); };
+  await assert.rejects(collectBundledUpdates({ repo: root, stdout: () => {}, deps: { exec, env: {} } }), /gh auth login/);
+  await assert.rejects(fs.stat(path.join(root, "workplace")), /ENOENT/);
 });

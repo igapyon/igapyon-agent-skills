@@ -92,7 +92,7 @@ name to jump to its detailed explanation, expected results, and example.
 
 1. Download `igapyon-agent-skills-<version>.zip` from [GitHub Releases](https://github.com/igapyon/igapyon-agent-skills/releases) and extract it.
 2. Choose a skill from the tables above and read its detailed description below.
-3. Follow [INSTALL.md](INSTALL.md) from the extracted archive root to install or update the complete selected `skills/<skill-name>/` directory in your Codex skills directory.
+3. Follow [INSTALL.md](INSTALL.md) from the extracted archive root to install or update the complete selected `skills/<skill-name>/` directory. It covers the installer for Codex, Claude Code, and other supported agents, and manual copying for Codex.
 4. Read the skill's `SKILL.md` for its invocation rules, setup, and required tools, then request the workflow you want to run.
 
 For Git/GitHub operations and PR, Release, or About drafts, install
@@ -105,8 +105,9 @@ Office text extraction, while `Use miku-project to prepare an Excel Gantt for
 this release plan` requests a project-planning deliverable. Use the exact
 activation rules documented by the selected skill.
 
-To run miku-bpmn's saved release process, say `miku-bpmn コミットして push して`;
-include any target, version, or scope limits with the request.
+To run miku-bpmn's saved release process, name it (P00002) or ask for a
+release, and include any target, version, or scope limits. A request only to
+commit and push does not start the release process.
 
 ## Before You Use A Skill
 
@@ -424,7 +425,7 @@ activities, show its evidence, then run a parent Process and record its human
 handoffs and result. Or use it to prepare an improvement request from a problem
 you encountered while using an Agent Skill or app.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-bpmn-skills/blob/b8f76167d99d41e7bf020f8ef35f3478c0a3e3a0/skills/igapyon-miku-bpmn/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-bpmn-skills/blob/499a31dc0afa7296e95aa132ebd23d3636add3b6/skills/igapyon-miku-bpmn/SKILL.md).
 
 ### igapyon-miku-ai-assistant-builder
 
@@ -706,7 +707,7 @@ and prepare the corresponding PR draft.
 
 The `miku-scm draft recommit push` workflow is also part of this skill.
 
-[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-scm-skills/blob/7eeb47782f68f0da99c1329f7cee6779c27d0515/skills/igapyon-miku-scm/SKILL.md).
+[Full workflow, setup, and invocation rules](https://github.com/igapyon/miku-scm-skills/blob/367a3eff3554f2942fe4046128949c5eca73f528/skills/igapyon-miku-scm/SKILL.md).
 
 ### igapyon-miku-score
 
